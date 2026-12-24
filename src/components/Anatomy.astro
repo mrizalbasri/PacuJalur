@@ -85,28 +85,16 @@ import T from './T.astro';
 
 							<!-- MAIN BOAT STRUCTURE (JALUR) -->
 							<g filter="url(#drop-shadow)">
-								<!-- The Long Sleek Hull -->
-								<path d="M 80,140 
-										 C 85,150 95,190 120,210 
-										 C 160,240 400,250 800,250 
-										 C 1200,250 1440,240 1480,210 
-										 C 1505,190 1515,150 1520,120
-										 C 1520,120 1530,95 1515,90
-										 C 1500,85 1475,170 1440,205
-										 C 1400,225 1200,230 800,230
-										 C 400,230 200,225 160,205
-										 C 125,170 100,85 85,90
-										 C 70,95 80,140 80,140 Z" 
-									  fill="url(#boat-wood)" id="boatHullShape" />
+								<!-- Long, low hull with a pointed prow, as on a real jalur -->
+								<path d="M 40,196 C 90,202 140,208 200,214 C 400,226 600,228 800,228 C 1000,228 1200,222 1440,208 C 1470,207 1500,202 1540,186 L 1562,186 C 1530,212 1470,232 1360,240 C 1200,250 1000,252 800,252 C 600,252 400,250 240,240 C 130,232 70,212 40,196 Z" fill="url(#boat-wood)" />
 
-								<!-- Bow (Haluan) Ornament Upward Curve -->
-								<path d="M 80,140 C 70,120 60,70 90,50 C 95,47 100,55 95,65 C 80,95 85,120 90,140 Z" fill="url(#gold-ornament)" />
-								<!-- Stern (Buritan) Ornament Upward Tail -->
-								<path d="M 1520,120 C 1530,100 1540,50 1510,30 C 1505,27 1500,35 1505,45 C 1520,75 1515,100 1510,120 Z" fill="url(#gold-ornament)" />
+								<!-- Painted prow and stern -->
+								<path d="M 40,196 C 90,202 120,206 150,209 L 142,228 C 95,218 62,208 40,196 Z" fill="url(#gold-ornament)" />
+								<path d="M 1562,186 L 1540,186 C 1515,196 1490,203 1465,206 L 1472,224 C 1515,212 1545,200 1562,186 Z" fill="url(#gold-ornament)" />
 
-								<!-- Traditional Engravings (Ukiran) along the Hull sides -->
-								<path d="M 120,210 C 250,225 500,230 800,230 C 1100,230 1350,225 1480,210" fill="none" stroke="url(#gold-ornament)" stroke-width="4" stroke-dasharray="15, 8" opacity="0.85" />
-								<path d="M 160,205 C 300,215 500,220 800,220 C 1100,220 1300,215 1440,205" fill="none" stroke="#C83E4D" stroke-width="2.5" opacity="0.7" />
+								<!-- Traditional engravings along the hull -->
+								<path d="M 160,224 C 300,238 500,242 800,242 C 1100,242 1300,236 1460,220" fill="none" stroke="url(#gold-ornament)" stroke-width="4" stroke-dasharray="15, 8" opacity="0.85" />
+								<path d="M 160,216 C 300,228 500,234 800,234 C 1100,234 1300,226 1455,212" fill="none" stroke="#C83E4D" stroke-width="2.5" opacity="0.9" />
 							</g>
 
 							<!-- ROWERS (ANAK PACU) & OARS (DAYUNG) -->
@@ -285,7 +273,7 @@ import T from './T.astro';
 							</g>
 
 							<!-- PROW DANCER (TOGAK LUAN / TUKANG TARI) -->
-							<g class="tukang-tari-avatar" filter="url(#drop-shadow)">
+							<g class="tukang-tari-avatar" transform="translate(0, 38)" filter="url(#drop-shadow)">
 								<path d="M 114,136 L 110,165" stroke="#121E1C" stroke-width="7" fill="none" stroke-linecap="round" />
 								<path d="M 122,136 C 128,142 133,142 130,154" stroke="#121E1C" stroke-width="7" fill="none" stroke-linecap="round" />
 								<circle cx="110" cy="167" r="3.5" fill="#A9714B" />
@@ -303,7 +291,7 @@ import T from './T.astro';
 							</g>
 
 							<!-- RHYTHM BOUNCER (TUKANG ONJAI) -->
-							<g class="tukang-pinggang-avatar" filter="url(#drop-shadow)">
+							<g class="tukang-pinggang-avatar" transform="translate(0, 7)" filter="url(#drop-shadow)">
 								<path d="M 1472,168 L 1466,196" stroke="#121E1C" stroke-width="6.5" stroke-linecap="round" />
 								<path d="M 1482,168 L 1488,196" stroke="#121E1C" stroke-width="6.5" stroke-linecap="round" />
 								<circle cx="1466" cy="198" r="3.5" fill="#A9714B" />
@@ -321,7 +309,7 @@ import T from './T.astro';
 						</svg>
 
 						<!-- GLOWING INTERACTIVE HOTSPOT PINS -->
-						<button class="absolute w-8 h-8 rounded-full bg-[#0C3E3B] border-2 border-white text-white font-heading font-extrabold text-xs flex items-center justify-center cursor-pointer shadow-lg z-10 transition-all duration-300 -translate-x-1/2 -translate-y-1/2 translate-z-[20px] hotspot-pin active" style="left: 9.5%; top: 25%;" data-pin="tari" aria-label="Tukang Tari">
+						<button class="absolute w-8 h-8 rounded-full bg-[#0C3E3B] border-2 border-white text-white font-heading font-extrabold text-xs flex items-center justify-center cursor-pointer shadow-lg z-10 transition-all duration-300 -translate-x-1/2 -translate-y-1/2 translate-z-[20px] hotspot-pin active" style="left: 7.4%; top: 20%;" data-pin="tari" aria-label="Tukang Tari">
 							<span class="pulse-ring"></span>
 							<span class="pin-dot">01</span>
 						</button>
@@ -436,12 +424,8 @@ import T from './T.astro';
 		display: none;  /* Chrome, Safari, Opera */
 	}
 
-	/* Centered pins block */
-	.hotspot-pin {
-		transform: translate(-50%, -50%);
-	}
 	.hotspot-pin:hover, .hotspot-pin.active {
-		transform: translate(-50%, -50%) scale(1.2) !important;
+		transform: scale(1.2);
 	}
 
 	/* Pulsing rings for hotspots */
@@ -648,7 +632,7 @@ import T from './T.astro';
 		// 2. Update Active hotspot styling (using Tailwind classes directly for clean state)
 		hotspots.forEach(hotspot => {
 			if (hotspot.getAttribute('data-pin') === roleId) {
-				hotspot.classList.add('active', 'scale-110', 'bg-[#C83E4D]', 'ring-4', 'ring-[#C83E4D]/30');
+				hotspot.classList.add('active', 'bg-[#C83E4D]', 'ring-4', 'ring-[#C83E4D]/30');
 				hotspot.classList.remove('bg-[#0C3E3B]');
 				
 				// Run centering with error protection
@@ -658,7 +642,7 @@ import T from './T.astro';
 					console.error("Failed to center hotspot:", err);
 				}
 			} else {
-				hotspot.classList.remove('active', 'scale-110', 'bg-[#C83E4D]', 'ring-4', 'ring-[#C83E4D]/30');
+				hotspot.classList.remove('active', 'bg-[#C83E4D]', 'ring-4', 'ring-[#C83E4D]/30');
 				hotspot.classList.add('bg-[#0C3E3B]');
 			}
 		});

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+const ogImage = new URL('/images/og.jpg', Astro.site);
 ---
 <!doctype html>
 <html lang="id">
@@ -17,17 +18,17 @@ import '../styles/global.css';
 
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://pacujalur.net/" />
+		<meta property="og:url" content={Astro.site} />
 		<meta property="og:title" content="Pacu Jalur, tradisi kebanggaan Riau" />
 		<meta property="og:description" content="Sejarah, cara pembuatan, dan peran di atas jalur: tradisi pacu perahu dari Kuantan Singingi, Riau." />
-		<meta property="og:image" content="https://pacujalur.net/images/og.jpg" />
+		<meta property="og:image" content={ogImage} />
 
 		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content="https://pacujalur.net/" />
+		<meta property="twitter:url" content={Astro.site} />
 		<meta property="twitter:title" content="Pacu Jalur, tradisi kebanggaan Riau" />
 		<meta property="twitter:description" content="Sejarah, cara pembuatan, dan peran di atas jalur: tradisi pacu perahu dari Kuantan Singingi, Riau." />
-		<meta property="twitter:image" content="https://pacujalur.net/images/og.jpg" />
+		<meta property="twitter:image" content={ogImage} />
 
 		<!-- Google Fonts for Editorial Aesthetic -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
