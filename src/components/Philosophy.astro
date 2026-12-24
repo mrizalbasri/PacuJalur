@@ -1,70 +1,113 @@
 ---
 // src/components/Philosophy.astro
+import T from './T.astro';
+
+const values = [
+	['Kekeluargaan', 'Kinship'],
+	['Sopan santun', 'Courtesy'],
+	['Seni', 'Art'],
+	['Agama', 'Faith'],
+	['Kerja keras', 'Hard work'],
+	['Kerja sama', 'Cooperation'],
+	['Sportivitas', 'Sportsmanship'],
+];
 ---
 
-<!-- PHILOSOPHY / TESTIMONIALS SECTION -->
-<section class="section philosophy-section reveal">
-	<div class="philosophy-header">
-		<h2 class="section-title text-center">
-			<span class="lang-id">Filosofi dari Tepian Narosa</span>
-			<span class="lang-en">Philosophy from Tepian Narosa</span>
-		</h2>
-		<span class="subtitle-text text-center">
-			<span class="lang-id">Culture Verse — Harmoni & Warisan Adat</span>
-			<span class="lang-en">Culture Verse — Harmony & Customary Heritage</span>
-		</span>
-	</div>
+<!-- PANTUN & VALUES -->
+<section id="philosophy" class="section reveal">
+	<h2 class="section-title"><T id="Pantun untuk sebatang kayu" en="A verse for a single tree" /></h2>
 
-	<div class="quotes-grid">
-		<!-- Quote Card 1: Left -->
-		<div class="quote-card-side glass-card">
-			<div class="quote-side-header">
-				<span class="badge-mini">(KAJANG)</span>
-			</div>
-			<div class="quote-side-body">
-				<h4 class="quote-author">Datuk Bendaharo</h4>
-				<p class="quote-role">
-					<span class="lang-id">Ketua Adat Kuantan</span>
-					<span class="lang-en">Kuantan Customary Chief</span>
-				</p>
-			</div>
-		</div>
-
-		<!-- Quote Card 2: Center (Big Quote) -->
-		<div class="quote-card-main glass-card">
-			<div class="quote-icon">“</div>
-			<blockquote class="main-quote">
-				<span class="lang-id">"Kecepatan perahu bukanlah hasil dari kayuhan terkuat satu orang, melainkan irama gotong royong puluhan jiwa yang melebur bersama riak Sungai Kuantan."</span>
-				<span class="lang-en">"The speed of the boat is not the result of a single strong rower, but the rhythm of collective collaboration of dozens of souls merging with the ripples of Kuantan River."</span>
+	<div class="pantun-grid">
+		<figure class="pantun">
+			<blockquote lang="min">
+				Kayu kami concang indak sumbarang<br />
+				Kami menconcang maikaik aluarnyo<br />
+				Kalau kayu ko bamambang elok<br />
+				Barakat Allah kayu ko manjadi laju<br />
+				Barakat kalimat lailahaillah
 			</blockquote>
-			<div class="quote-footer">
-				<span class="quote-meta">(FILOSOFI)</span>
-				<span class="quote-meta">(GOTONG-ROYONG)</span>
-				<span class="quote-number">11</span>
-			</div>
-		</div>
+			<figcaption>
+				<T
+					id="Pantun pembuatan jalur, dari UU Hamidy, Jagad Pantun Persada Melayu di Riau"
+					en="Jalur-making verse, from UU Hamidy, Jagad Pantun Persada Melayu di Riau"
+				/>
+			</figcaption>
+		</figure>
 
-		<!-- Quote Card 3: Right -->
-		<div class="quote-card-side bg-image-card">
-			<div class="quote-side-header">
-				<span class="badge-mini">(ANAK PACU)</span>
-			</div>
-			<div class="quote-side-body">
-				<h4 class="quote-author">Rian Hidayat</h4>
-				<p class="quote-role">
-					<span class="lang-id">Pendayung Haluan</span>
-					<span class="lang-en">Bow Rower</span>
-				</p>
-			</div>
+		<div class="meaning">
+			<h3><T id="Maknanya" en="What it means" /></h3>
+			<p>
+				<T
+					id="Kayu tidak ditebang sembarangan. Bentuk jalur mengikuti alur kayunya, dan sebagus apa pun buatannya, jalur hanya akan laju dengan izin Allah."
+					en="The tree is never cut carelessly. The jalur follows the grain of the wood, and however fine the work, it is only fast by the will of God."
+				/>
+			</p>
+			<h3><T id="Nilai yang hidup di dalamnya" en="The values it carries" /></h3>
+			<ul>
+				{values.map((v) => <li><T id={v[0]} en={v[1]} /></li>)}
+			</ul>
 		</div>
-	</div>
-
-	<div class="quotes-controls">
-		<button class="circular-arrow-btn reverse-arrow" aria-label="Kutipan Sebelumnya / Previous Quote" title="Sebelumnya / Previous">
-			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-		</button>
-		<button class="circular-arrow-btn" aria-label="Kutipan Selanjutnya / Next Quote" title="Selanjutnya / Next">
-			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-		</button>
 	</div>
 </section>
+
+<style>
+	.pantun-grid {
+		display: grid;
+		grid-template-columns: 1.5fr 1fr;
+		gap: 4rem;
+		margin-top: 3.5rem;
+		align-items: center;
+	}
+	.pantun {
+		background: var(--color-accent-1);
+		color: white;
+		border-radius: 28px;
+		padding: 3.5rem;
+	}
+	.pantun blockquote {
+		font-family: var(--font-heading);
+		font-size: clamp(1.25rem, 2.3vw, 1.9rem);
+		font-weight: 600;
+		line-height: 1.5;
+	}
+	.pantun figcaption {
+		margin-top: 2rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+	}
+	.meaning h3 {
+		font-size: 1.35rem;
+		color: var(--color-primary);
+		margin-bottom: 0.75rem;
+	}
+	.meaning p {
+		color: var(--color-text-muted);
+		font-size: 1.05rem;
+		margin-bottom: 2.25rem;
+	}
+	.meaning ul {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+	.meaning li {
+		border: 1px solid rgba(12, 62, 59, 0.25);
+		color: var(--color-primary);
+		border-radius: 50px;
+		padding: 0.4rem 1rem;
+		font-weight: 600;
+		font-size: 0.9rem;
+	}
+	@media (max-width: 900px) {
+		.pantun-grid {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+	}
+	@media (max-width: 600px) {
+		.pantun {
+			padding: 2rem 1.5rem;
+		}
+	}
+</style>

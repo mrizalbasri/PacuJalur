@@ -1,0 +1,5 @@
+---
+// Teks dwibahasa: menampilkan salah satu sesuai kelas lang-* di <body>
+const { id, en } = Astro.props;
+---
+<span class="lang-id">{id}</span><span class="lang-en" lang="en">{en}</span>
