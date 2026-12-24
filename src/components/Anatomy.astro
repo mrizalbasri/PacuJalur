@@ -1,22 +1,23 @@
 ---
 // src/components/Anatomy.astro
+import T from './T.astro';
 ---
 
 <!-- ANATOMY / INTERACTIVE SECTION -->
 <section id="anatomy" class="section reveal relative overflow-hidden py-24 px-6 md:px-10 my-16 mx-auto max-w-[1300px] rounded-[40px] border border-[#0C3E3B]/5 bg-[radial-gradient(circle_at_center,rgba(12,62,59,0.02)_0%,rgba(12,62,59,0.07)_100%)]">
 	<div class="flex flex-col gap-14 w-full">
 		<!-- Section Header -->
-		<div class="text-center max-w-[800px] mx-auto">
-			<span class="text-xs font-extrabold text-[#C83E4D] tracking-[0.2em] block mb-2 uppercase">(ANATOMI PERAHU)</span>
-			<h2 class="text-4xl md:text-[2.75rem] font-extrabold text-[#0C3E3B] leading-tight tracking-tight text-balance">
-				<span class="lang-id">Anatomi dan Filosofi Peran Jalur</span>
-				<span class="lang-en">Anatomy and Philosophy of Jalur Roles</span>
-			</h2>
-			<p class="text-[#5C6B69] text-base md:text-[1.05rem] leading-relaxed mt-4 font-medium text-balance">
-				<span class="lang-id">Pacu Jalur bukan sekadar balapan; ia adalah simfoni keselarasan peran di atas air.<br class="hidden md:inline" />Geser perahu dan klik pin interaktif untuk mempelajari fungsi serta makna mendalam setiap peran:</span>
-				<span class="lang-en">Pacu Jalur is not just a race; it is a symphony of role alignment on water.<br class="hidden md:inline" />Scroll the boat and click the interactive pins to learn the function and meaning of each role:</span>
+		<div class="text-center max-w-[720px] mx-auto">
+			<h2 class="text-4xl md:text-5xl text-[#0C3E3B] text-balance"><T id="Siapa saja di atas jalur" en="Who is on board" /></h2>
+			<p class="text-[#5C6B69] text-lg mt-4 text-balance">
+				<T id="Setiap orang punya tugas. Geser perahunya, lalu pilih nomor untuk mengenal perannya." en="Everyone has a job. Slide the boat, then pick a number to meet each role." />
 			</p>
 		</div>
+
+		<figure>
+			<img src="/images/jalur-udara-2025.webp" width="1920" height="420" loading="lazy" alt="Satu jalur penuh pendayung berbaju merah dilihat tepat dari atas, di air Batang Kuantan yang kecokelatan" class="w-full rounded-2xl object-cover min-h-[150px]" />
+			<figcaption class="text-sm text-[#5C6B69] mt-3"><T id="Satu jalur dari udara, Tepian Narosa, Agustus 2025." en="A single jalur from above, Tepian Narosa, August 2025." /></figcaption>
+		</figure>
 
 		<!-- Interactive 3D Perspective Boat Viewer Area -->
 		<div class="w-full relative boat-interactive-container">
@@ -27,8 +28,8 @@
 					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
 					
 					<span>
-						<span class="lang-id">Geser secara horizontal untuk melihat seluruh perahu (25-30 Meter)</span>
-						<span class="lang-en">Scroll horizontally to see the entire boat (25-30 Meters)</span>
+						<span class="lang-id">Geser untuk melihat seluruh perahu</span>
+						<span class="lang-en">Scroll to see the entire boat</span>
 					</span>
 					
 					<!-- Right Arrow SVG -->
@@ -40,7 +41,7 @@
 			</div>
 
 			<!-- Widescreen Viewer Frame - Heights and widths perfectly matched with relative parent to resolve Panzoom containment lock -->
-			<div class="w-full h-[400px] relative overflow-x-auto overflow-y-hidden scroll-smooth rounded-2xl bg-white/45 border border-white/50 backdrop-blur-md shadow-[inset_0_2px_10px_rgba(12,62,59,0.02)] boat-viewer-scroll" id="boatViewerScroll">
+			<div class="w-full h-[400px] relative overflow-x-auto overflow-y-hidden scroll-smooth rounded-2xl bg-white/45 border border-white/50 backdrop-blur-md shadow-[inset_0_2px_10px_rgba(12,62,59,0.02)] boat-viewer-scroll" id="boatViewerScroll" tabindex="0" role="region" aria-label="Ilustrasi jalur, bisa digeser / Scrollable jalur illustration">
 				<div class="boat-perspective-wrapper" id="boatPerspective" style="width: 1600px; min-width: 1600px; height: 400px;">
 					<div class="relative boat-canvas-container" style="width: 1600px; min-width: 1600px; height: 400px;">
 						<!-- Detailed SVG Boat Illustration -->
@@ -114,156 +115,156 @@
 								<g class="rower" transform="translate(0, 5)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 2 -->
 								<g class="rower" transform="translate(100, 11)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 3 -->
 								<g class="rower" transform="translate(200, 16)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 4 -->
 								<g class="rower" transform="translate(360, 21)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 5 -->
 								<g class="rower" transform="translate(460, 23)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 6 -->
 								<g class="rower" transform="translate(560, 24)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 7 -->
 								<g class="rower" transform="translate(660, 23)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 8 -->
 								<g class="rower" transform="translate(760, 21)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 9 -->
 								<g class="rower" transform="translate(860, 18)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 10 -->
 								<g class="rower" transform="translate(960, 15)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 11 -->
 								<g class="rower" transform="translate(1060, 11)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 								</g>
 
 								<!-- ROWER 12 -->
 								<g class="rower" transform="translate(1160, 5)">
 									<line x1="225" y1="210" x2="185" y2="285" stroke="#FFF" stroke-width="4.5" filter="url(#drop-shadow)" />
 									<polygon points="180,280 190,290 170,310 160,300" fill="#FFF" stroke="#E5A93B" stroke-width="0.5" />
-									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+									<path d="M 235,190 Q 215,200 212,210" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 									<path d="M 232,208 L 244,208 L 242,192 L 230,192 Z" fill="#C83E4D" />
 									<path d="M 232,208 L 244,208 L 240,214 L 234,214 Z" fill="#121E1C" />
-									<circle cx="236" cy="183" r="8" fill="#F4D0D2" />
+									<circle cx="236" cy="183" r="8" fill="#A9714B" />
 									<path d="M 228,181 Q 236,174 244,181 L 240,186 L 232,186 Z" fill="#C83E4D" />
 									<path d="M 228,183 L 223,188 L 225,192 Z" fill="#C83E4D" />
-									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#F4D0D2" stroke-width="4" stroke-linecap="round" />
+									<path d="M 242,193 Q 224,202 216,212" fill="none" stroke="#A9714B" stroke-width="4" stroke-linecap="round" />
 								</g>
 							</g>
 
@@ -275,47 +276,47 @@
 								<path d="M 499,170 L 521,170 L 519,179 L 501,179 Z" fill="#C83E4D" />
 								<path d="M 499,173 L 521,173" stroke="url(#gold-ornament)" stroke-width="1.5" />
 								<path d="M 502,152 L 518,152 L 514,159 L 506,159 Z" fill="url(#gold-ornament)" />
-								<circle cx="510" cy="144" r="7.5" fill="#F4D0D2" />
+								<circle cx="510" cy="144" r="7.5" fill="#A9714B" />
 								<path d="M 504,139 C 504,139 511,126 518,139 Z" fill="#121E1C" />
 								<path d="M 507,139 L 515,139 L 511,131 Z" fill="url(#gold-ornament)" />
-								<path d="M 517,155 C 527,150 531,139 529,134" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+								<path d="M 517,155 C 527,150 531,139 529,134" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 								<polygon points="528,131 538,126 535,138" fill="url(#gold-ornament)" />
-								<path d="M 501,155 C 492,158 488,168 492,172" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+								<path d="M 501,155 C 492,158 488,168 492,172" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 							</g>
 
 							<!-- PROW DANCER (TOGAK LUAN / TUKANG TARI) -->
 							<g class="tukang-tari-avatar" filter="url(#drop-shadow)">
 								<path d="M 114,136 L 110,165" stroke="#121E1C" stroke-width="7" fill="none" stroke-linecap="round" />
 								<path d="M 122,136 C 128,142 133,142 130,154" stroke="#121E1C" stroke-width="7" fill="none" stroke-linecap="round" />
-								<circle cx="110" cy="167" r="3.5" fill="#F4D0D2" />
-								<circle cx="130" cy="156" r="3.5" fill="#F4D0D2" />
+								<circle cx="110" cy="167" r="3.5" fill="#A9714B" />
+								<circle cx="130" cy="156" r="3.5" fill="#A9714B" />
 								<path d="M 111,136 L 125,136 L 126,108 L 110,108 Z" fill="#121E1C" />
 								<path d="M 109,126 L 127,126 L 125,138 L 111,138 Z" fill="#C83E4D" />
 								<path d="M 109,130 L 127,130" stroke="url(#gold-ornament)" stroke-width="1.5" />
 								<path d="M 110,108 L 126,108 L 122,114 L 114,114 Z" fill="url(#gold-ornament)" />
-								<circle cx="118" cy="98" r="8.5" fill="#F4D0D2" />
+								<circle cx="118" cy="98" r="8.5" fill="#A9714B" />
 								<rect x="118" y="95" width="8" height="3" rx="0.5" fill="#000" />
 								<path d="M 111,92 C 111,92 118,76 125,92 Z" fill="#121E1C" />
 								<path d="M 114,92 L 122,92 L 118,83 Z" fill="url(#gold-ornament)" />
-								<path d="M 110,111 C 98,102 86,98 84,93" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
-								<path d="M 126,113 C 138,113 145,109 152,105" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+								<path d="M 110,111 C 98,102 86,98 84,93" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
+								<path d="M 126,113 C 138,113 145,109 152,105" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 							</g>
 
 							<!-- RHYTHM BOUNCER (TUKANG ONJAI) -->
 							<g class="tukang-pinggang-avatar" filter="url(#drop-shadow)">
 								<path d="M 1472,168 L 1466,196" stroke="#121E1C" stroke-width="6.5" stroke-linecap="round" />
 								<path d="M 1482,168 L 1488,196" stroke="#121E1C" stroke-width="6.5" stroke-linecap="round" />
-								<circle cx="1466" cy="198" r="3.5" fill="#F4D0D2" />
-								<circle cx="1488" cy="198" r="3.5" fill="#F4D0D2" />
+								<circle cx="1466" cy="198" r="3.5" fill="#A9714B" />
+								<circle cx="1488" cy="198" r="3.5" fill="#A9714B" />
 								<path d="M 1470,168 L 1484,168 L 1484,142 L 1470,142 Z" fill="#121E1C" />
 								<path d="M 1468,158 L 1486,158 L 1484,169 L 1470,169 Z" fill="#C83E4D" />
 								<path d="M 1468,162 L 1486,162" stroke="url(#gold-ornament)" stroke-width="1" />
 								<path d="M 1470,142 L 1484,142 L 1481,148 L 1473,148 Z" fill="url(#gold-ornament)" />
-								<circle cx="1477" cy="132" r="7.5" fill="#F4D0D2" />
+								<circle cx="1477" cy="132" r="7.5" fill="#A9714B" />
 								<path d="M 1471,127 C 1471,127 1477,114 1483,127 Z" fill="#121E1C" />
 								<path d="M 1474,127 L 1480,127 L 1477,120 Z" fill="url(#gold-ornament)" />
-								<path d="M 1470,144 C 1458,136 1452,142 1454,148" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
-								<path d="M 1484,144 C 1496,136 1502,142 1500,148" fill="none" stroke="#F4D0D2" stroke-width="4.5" stroke-linecap="round" />
+								<path d="M 1470,144 C 1458,136 1452,142 1454,148" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
+								<path d="M 1484,144 C 1496,136 1502,142 1500,148" fill="none" stroke="#A9714B" stroke-width="4.5" stroke-linecap="round" />
 							</g>
 						</svg>
 
@@ -332,17 +333,17 @@
 
 						<button class="absolute w-8 h-8 rounded-full bg-[#0C3E3B] border-2 border-white text-white font-heading font-extrabold text-xs flex items-center justify-center cursor-pointer shadow-lg z-10 transition-all duration-300 -translate-x-1/2 -translate-y-1/2 translate-z-[20px] hotspot-pin" style="left: 49.3%; top: 44%;" data-pin="crew" aria-label="Anak Pacu">
 							<span class="pulse-ring"></span>
-							<span class="pin-dot">03</span>
+							<span class="pin-dot">04</span>
 						</button>
 
 						<button class="absolute w-8 h-8 rounded-full bg-[#0C3E3B] border-2 border-white text-white font-heading font-extrabold text-xs flex items-center justify-center cursor-pointer shadow-lg z-10 transition-all duration-300 -translate-x-1/2 -translate-y-1/2 translate-z-[20px] hotspot-pin" style="left: 65%; top: 62%;" data-pin="dayung" aria-label="Dayung">
 							<span class="pulse-ring"></span>
-							<span class="pin-dot">04</span>
+							<span class="pin-dot">05</span>
 						</button>
 
 						<button class="absolute w-8 h-8 rounded-full bg-[#0C3E3B] border-2 border-white text-white font-heading font-extrabold text-xs flex items-center justify-center cursor-pointer shadow-lg z-10 transition-all duration-300 -translate-x-1/2 -translate-y-1/2 translate-z-[20px] hotspot-pin" style="left: 42%; top: 56%;" data-pin="jalur" aria-label="Badan Perahu">
 							<span class="pulse-ring"></span>
-							<span class="pin-dot">05</span>
+							<span class="pin-dot">03</span>
 						</button>
 
 						<button class="absolute w-8 h-8 rounded-full bg-[#0C3E3B] border-2 border-white text-white font-heading font-extrabold text-xs flex items-center justify-center cursor-pointer shadow-lg z-10 transition-all duration-300 -translate-x-1/2 -translate-y-1/2 translate-z-[20px] hotspot-pin" style="left: 90.5%; top: 32%;" data-pin="pinggang" aria-label="Tukang Onjai">
@@ -385,7 +386,7 @@
 			</div>
 
 			<!-- Dynamic Content Card - justify-start & no overflow-hidden to prevent vertical text clipping -->
-			<div class="rounded-3xl p-6 md:p-12 min-h-[320px] relative border-l-[6px] border-[#E5A93B] flex flex-col justify-start transition-all duration-400 glass-card anatomy-content-card">
+			<div class="rounded-3xl p-6 md:p-12 min-h-[320px] relative flex flex-col justify-start transition-all duration-400 glass-card anatomy-content-card overflow-hidden">
 				<!-- Background watermark -->
 				<div class="absolute right-[-10px] bottom-[-40px] text-[15rem] font-heading font-black text-[#0C3E3B]/3 leading-none select-none pointer-events-none" id="cardWatermark">01</div>
 				
@@ -394,11 +395,8 @@
 					<div class="flex-grow flex flex-col w-full">
 						<!-- Title and Tag -->
 						<div class="mb-6 flex flex-col items-start">
-							<span class="text-[0.75rem] font-extrabold text-[#C83E4D] tracking-widest block mb-1.5 uppercase" id="cardRoleType">
-								<span class="lang-id">PERAN DEPAN (HALUAN)</span>
-								<span class="lang-en">FRONT ROLE (PROW)</span>
-							</span>
-							<h3 class="text-3xl font-extrabold text-[#0C3E3B]" id="cardRoleTitle">Togak Luan (Tukang Tari)</h3>
+							<span class="font-bold text-[#C83E4D] block mb-1" id="cardRoleType"></span>
+							<h3 class="text-3xl font-extrabold text-[#0C3E3B]" id="cardRoleTitle"></h3>
 						</div>
 						
 						<!-- Long Description -->
@@ -423,6 +421,10 @@
 </section>
 
 <style>
+	#anatomy {
+		margin-block: 5rem;
+	}
+
 	/* Custom styles that aren't natively covered or easier to declare in Tailwind v4 utilities */
 
 	/* Hide default scrollbar */
@@ -471,72 +473,21 @@
 
 <script>
 
-	// Complete Database of Role Details (Bilingual)
-	const roleDatabase = {
+	type Text = { id: string; en: string };
+	const both = (t: Text) => `<span class="lang-id">${t.id}</span><span class="lang-en" lang="en">${t.en}</span>`;
+
+	// Role details (bilingual)
+	const roleDatabase: Record<string, { num: string; type: Text; title: Text; lead: Text; points: [Text, Text][]; badge: string }> = {
 		tari: {
 			num: "01",
-			type: {
-				id: "PERAN DEPAN (HALUAN)",
-				en: "FRONT ROLE (PROW)"
-			},
-			title: {
-				id: "Togak Luan / Tukang Tari (Anak Coki)",
-				en: "Togak Luan / Prow Dancer"
-			},
-			desc: {
-				id: `Berdiri gagah tanpa pengaman di ujung haluan perahu yang bergoyang. Peran ini biasanya diperankan oleh penari cilik (anak coki) yang bertugas menari ketika perahu unggul di lintasan.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Perilaku Taktis</strong>: Hanya menari ketika jalurnya unggul. Jika tertinggal, ia akan duduk tenang. Di saat darurat, anak Togak Luan siap melompat ke sungai untuk mengurangi beban perahu agar melaju lebih cepat.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Makna Tarian Togak Luan</strong>:
-					 			<ul class="space-y-2 mt-2 ml-4 list-none">
-					 				<li class="flex items-start gap-2">
-					 					<span class="text-[#C83E4D] font-bold text-base leading-none mt-0.5">-</span>
-					 					<span class="text-[#5C6B69] text-base font-medium"><em>Lambaian ke sungai</em>: Penghormatan sakral kepada Batang Kuantan yang menghidupi adat.</span>
-					 				</li>
-					 				<li class="flex items-start gap-2">
-					 					<span class="text-[#C83E4D] font-bold text-base leading-none mt-0.5">-</span>
-					 					<span class="text-[#5C6B69] text-base font-medium"><em>Langkah lincah</em>: Melambangkan ketangkasan, kegesitan, dan keberanian masyarakat pesisir.</span>
-					 				</li>
-					 				<li class="flex items-start gap-2">
-					 					<span class="text-[#C83E4D] font-bold text-base leading-none mt-0.5">-</span>
-					 					<span class="text-[#5C6B69] text-base font-medium"><em>Tangan terbuka ke atas</em>: Simbol rasa syukur mendalam atas keselamatan dan berkah hidup.</span>
-					 				</li>
-					 			</ul>
-					 		</span>
-					 	</li>
-					 </ul>`,
-				en: `Stands fearlessly without harness on the very tip of the narrow, high-motion prow. This role is performed by a young dancer (anak coki) who dances when the canoe takes the lead.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Tactical Action</strong>: They only perform when their canoe is leading. If falling behind, they sit quietly. In critical race phases, they can jump into the river to lighten the boat's weight.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Meaning of the Prow Dance</strong>:
-					 			<ul class="space-y-2 mt-2 ml-4 list-none">
-					 				<li class="flex items-start gap-2">
-					 					<span class="text-[#C83E4D] font-bold text-base leading-none mt-0.5">-</span>
-					 					<span class="text-[#5C6B69] text-base font-medium"><em>Waving towards the river</em>: A sacred tribute to the Kuantan River (Batang Kuantan) which sustains local traditions.</span>
-					 				</li>
-					 				<li class="flex items-start gap-2">
-					 					<span class="text-[#C83E4D] font-bold text-base leading-none mt-0.5">-</span>
-					 					<span class="text-[#5C6B69] text-base font-medium"><em>Nimble steps</em>: Representing the agility, swiftness, and courage of coastal communities.</span>
-					 				</li>
-					 				<li class="flex items-start gap-2">
-					 					<span class="text-[#C83E4D] font-bold text-base leading-none mt-0.5">-</span>
-					 					<span class="text-[#5C6B69] text-base font-medium"><em>Open arms raised</em>: A symbol of profound gratitude for safety and life's blessings.</span>
-					 				</li>
-					 			</ul>
-					 		</span>
-					 	</li>
-					 </ul>`
-			},
+			type: { id: "Di ujung haluan", en: "At the prow" },
+			title: { id: "Tukang Tari (Anak Coki)", en: "Prow Dancer (Anak Coki)" },
+			lead: { id: "Anak yang menari di ujung haluan. Inilah peran yang membuat Pacu Jalur viral di seluruh dunia.", en: "A child who dances at the very tip of the prow. This is the role that made Pacu Jalur famous worldwide." },
+			points: [
+				[{ id: "Tanda unggul", en: "A sign of the lead" }, { id: "Saat tukang tari berdiri dan menari, penonton tahu jalurnya sedang memimpin.", en: "When the dancer stands up to dance, the crowd knows this jalur is ahead." }],
+				[{ id: "Mengapa anak-anak", en: "Why a child" }, { id: "Tubuhnya ringan, jadi tidak membebani laju jalur.", en: "A light body does not slow the jalur down." }],
+				[{ id: "Makna", en: "Meaning" }, { id: "Tariannya dianggap penghormatan kepada sungai. Setelah finis, ia biasanya bersujud syukur di haluan.", en: "The dance is seen as respect for the river. After the finish, the dancer often bows in gratitude on the prow." }],
+			],
 			badge: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<circle cx="50" cy="50" r="45" stroke="#E5A93B" stroke-width="3" stroke-dasharray="6,4" />
 				<path d="M 50,45 C 50,45 60,35 65,37" stroke="#0C3E3B" stroke-width="4.5" stroke-linecap="round" />
@@ -549,46 +500,13 @@
 		},
 		concang: {
 			num: "02",
-			type: {
-				id: "PERAN TENGAH (PEMBERI ABA-ABA)",
-				en: "MIDDLE ROLE (PACE COMMANDER)"
-			},
-			title: {
-				id: "Tukang Concang",
-				en: "Tukang Concang / Pace Commander"
-			},
-			desc: {
-				id: `Berdiri di bagian tengah-depan perahu. Tukang Concang bertindak sebagai 'dirigen' atau komandan ritme tim.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Fungsi Utama</strong>: Meneriakkan aba-aba penyemangat dan menepuk bilah perahu secara konstan untuk menyamakan frekuensi kayuhan puluhan Anak Pacu.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Peran Strategis</strong>: Ketajaman insting Tukang Concang menentukan kapan tim harus menghemat tenaga dan kapan harus melepaskan kayuhan cepat untuk menyalip lawan.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Filosofi</strong>: Melambangkan kepemimpinan terarah, kejelasan komunikasi, dan pemegang komando dalam perjuangan bersama.</span>
-					 	</li>
-					 </ul>`,
-				en: `Positioned in the middle-front section of the canoe. Tukang Concang acts as the conductor or rhythm commander of the team.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Primary Function</strong>: Shouting motivational signals and rhythmically clapping the canoe's gunwale to synchronize the paddle rate of the entire crew.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Strategic Value</strong>: Their sharp instinct dictates when the team should conserve stamina and when to unleash explosive bursts of rowing to overtake opponents.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Philosophy</strong>: Embodies clear, structured leadership, effective communication, and the unified command required in collective struggles.</span>
-					 	</li>
-					 </ul>`
-			},
+			type: { id: "Pemberi aba-aba", en: "The commander" },
+			title: { id: "Tukang Concang", en: "Tukang Concang" },
+			lead: { id: "Komandan di atas jalur. Aba-abanya menyatukan puluhan pendayung.", en: "The commander on board, whose calls bring dozens of rowers together." },
+			points: [
+				[{ id: "Tugas", en: "Job" }, { id: "Memberi aba-aba supaya semua dayung masuk ke air pada saat yang sama.", en: "Calls the rhythm so every paddle enters the water at the same moment." }],
+				[{ id: "Rekan", en: "Partner" }, { id: "Tukang timbo ruang di bagian tengah ikut menyemangati dan meminta pendayung menambah tenaga.", en: "The timbo ruang, in the middle of the boat, cheers the rowers on and calls for more power." }],
+			],
 			badge: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<circle cx="50" cy="50" r="45" stroke="#E5A93B" stroke-width="3" stroke-dasharray="6,4" />
 				<path d="M 35,55 L 45,55 L 55,65 L 55,35 L 45,45 L 35,45 Z" fill="#0C3E3B" />
@@ -598,38 +516,13 @@
 		},
 		jalur: {
 			num: "03",
-			type: {
-				id: "STRUKTUR PERAHU (JALUR)",
-				en: "BOAT STRUCTURE (JALUR)"
-			},
-			title: {
-				id: "Jalur (Perahu Gelondongan Tunggal)",
-				en: "Jalur Canoe / The Hull"
-			},
-			desc: {
-				id: `Perahu tradisional legendaries sepanjang 25 hingga 30 meter yang diukir utuh dari satu batang pohon raksasa tanpa sambungan sama sekali.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Metode Pembuatan Tradisional</strong>: Batang pohon utuh dilubangi, dibakar dengan ritual adat untuk melebarkan lambungnya, dan diraut dengan presisi aerodinamis yang sangat tinggi oleh pengrajin ahli (Tukang Jalur).</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Kelenturan Kayu Tunggal</strong>: Karena tidak memiliki sambungan paku atau lem, badan kayu tunggal ini memiliki daya lentur alami yang sangat elastis. Hal ini dimanfaatkan oleh Tukang Onjai untuk membuat perahu melompat-lompat meluncur di atas ombak air.</span>
-					 	</li>
-					 </ul>`,
-				en: `A legendary traditional canoe spanning 25 to 30 meters, carved from a single, giant, seamless log of hardwood.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Traditional Craftsmanship</strong>: Hallowed out from a massive tree trunk, treated with sacred fire ceremonies to expand the hull, and planed with high hydrodynamic precision by master boatbuilders (Tukang Jalur).</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Single-Log Elasticity</strong>: Lacking joineries, glue, or nails, the solid wood hull possesses a natural elasticity. This allows it to flex under the rhythmic weight of the crew, literally hopping forward over river swells.</span>
-					 	</li>
-					 </ul>`
-			},
+			type: { id: "Perahunya", en: "The boat" },
+			title: { id: "Jalur", en: "Jalur" },
+			lead: { id: "Perahu sepanjang kira-kira 25 sampai 35 meter, dibuat dari satu batang kayu utuh tanpa sambungan.", en: "A boat roughly 25 to 35 metres long, made from one whole log without joints." },
+			points: [
+				[{ id: "Contoh nyata", en: "A real example" }, { id: "Jalur Desa Sungai Pinang yang dicatat peneliti berukuran 33,75 meter dengan lebar 1 meter.", en: "A jalur from Sungai Pinang village, recorded by a researcher, is 33.75 metres long and 1 metre wide." }],
+				[{ id: "Milik bersama", en: "Shared by all" }, { id: "Jalur dibuat dan dibiayai kampung secara gotong royong, bukan milik satu orang.", en: "A jalur is built and funded by the village together. It does not belong to one person." }],
+			],
 			badge: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<circle cx="50" cy="50" r="45" stroke="#E5A93B" stroke-width="3" stroke-dasharray="6,4" />
 				<path d="M 15,48 C 30,58 70,58 85,48 C 80,44 65,40 50,40 C 35,40 20,44 15,48 Z" fill="#0C3E3B" />
@@ -639,46 +532,13 @@
 		},
 		crew: {
 			num: "04",
-			type: {
-				id: "TENAGA UTAMA (DAYUNG INTI)",
-				en: "CORE ENGINE (ROWING TEAM)"
-			},
-			title: {
-				id: "Anak Pacu (Pendayung)",
-				en: "Anak Pacu / Rowers"
-			},
-			desc: {
-				id: `Mesin penggerak utama perahu Jalur. Terdiri dari 40 hingga 60 atlet pendayung terlatih yang duduk berderet sepanjang badan perahu.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Tanggung Jawab</strong>: Menghasilkan daya dorong kinetik maksimal melalui kayuhan serentak yang membelah aliran air sungai.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Faktor Kemenangan</strong>: Keberhasilan tidak ditentukan oleh ego individu. Kayuhan yang selaras dan serempak adalah satu-satunya kunci memenangkan kompetisi.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Filosofi</strong>: Representasi sejati dari nilai gotong royong, kerja keras kolektif, kesetaraan peran, dan perjuangan satu arah.</span>
-					 	</li>
-					 </ul>`,
-				en: `The main engine propelling the Jalur canoe. Comprises 40 to 60 athletic, highly trained rowers seated in pairs along the hull.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Responsibility</strong>: Generating maximum kinetic propulsion through synchronized strokes that cut through the river rapids.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Winning Factor</strong>: Success is not dictated by individual ego. Synchronized, matching strokes are the only key to winning.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Philosophy</strong>: The true representation of mutual cooperation (gotong royong), collective hard work, equality, and single-minded focus.</span>
-					 	</li>
-					 </ul>`
-			},
+			type: { id: "Tenaga utama", en: "The engine" },
+			title: { id: "Anak Pacu (Pendayung)", en: "Anak Pacu (Rowers)" },
+			lead: { id: "Sekitar 40 sampai 60 pendayung yang duduk berderet sepanjang jalur.", en: "Around 40 to 60 rowers seated along the length of the jalur." },
+			points: [
+				[{ id: "Tugas", en: "Job" }, { id: "Mendorong jalur dengan kayuhan yang serentak dari garis mulai sampai finis.", en: "Drive the jalur with strokes in unison from start to finish." }],
+				[{ id: "Nilai", en: "Values" }, { id: "Pendayung terkuat pun tidak berarti kalau kayuhannya tidak seirama dengan yang lain.", en: "Even the strongest rower means little when out of rhythm with the rest." }],
+			],
 			badge: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<circle cx="50" cy="50" r="45" stroke="#E5A93B" stroke-width="3" stroke-dasharray="6,4" />
 				<path d="M 32,58 C 38,55 45,55 52,58 C 58,61 65,61 71,58" stroke="#0C3E3B" stroke-width="4.5" stroke-linecap="round" />
@@ -688,38 +548,13 @@
 		},
 		dayung: {
 			num: "05",
-			type: {
-				id: "INSTRUMEN KAYUH (DAYUNG)",
-				en: "ROWING INSTRUMENT (OAR)"
-			},
-			title: {
-				id: "Dayung Tradisional",
-				en: "Traditional Oar / Dayung"
-			},
-			desc: {
-				id: `Alat kayuh berbahan kayu ringan namun sangat kokoh, dirancang khusus untuk membelah arus sungai yang deras.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Desain Khusus</strong>: Bilah dayung Pacu Jalur dirancang tipis dan ramping agar meminimalkan resistensi udara saat diangkat, namun lebar di ujung bawahnya untuk menyapu air secara maksimal saat terendam.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Kustomisasi Pribadi</strong>: Setiap Anak Pacu memiliki ukuran dayung yang disesuaikan dengan jangkauan tangan dan posisi duduk mereka di perahu untuk efisiensi kayuhan tertinggi.</span>
-					 	</li>
-					 </ul>`,
-				en: `A specialized oar made from lightweight yet extremely durable wood, engineered specifically to slice through fast river currents.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Sleek Design</strong>: The paddle blades are thin and narrow to minimize wind resistance when raised, yet taper wide at the tip to grab and push maximum water volume per stroke.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Personalized Customization</strong>: Each rower has their own oar sized to fit their arm span and exact seating height to unlock maximum biomechanical leverage.</span>
-					 	</li>
-					 </ul>`
-			},
+			type: { id: "Alat kayuh", en: "The paddle" },
+			title: { id: "Dayung", en: "Dayung (Paddle)" },
+			lead: { id: "Dayung kayu bergagang ramping dengan bilah lebar di ujungnya.", en: "A wooden paddle with a slim shaft and a wide blade." },
+			points: [
+				[{ id: "Fungsi", en: "Function" }, { id: "Bilah yang lebar mendorong lebih banyak air di setiap kayuhan.", en: "The wide blade pushes more water with every stroke." }],
+				[{ id: "Identitas", en: "Identity" }, { id: "Banyak tim mengecat dayungnya dengan warna dan lambang jalur mereka.", en: "Many teams paint their paddles in the colours and emblem of their jalur." }],
+			],
 			badge: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<circle cx="50" cy="50" r="45" stroke="#E5A93B" stroke-width="3" stroke-dasharray="6,4" />
 				<line x1="25" y1="75" x2="75" y2="25" stroke="#0C3E3B" stroke-width="5" stroke-linecap="round" />
@@ -730,46 +565,13 @@
 		},
 		pinggang: {
 			num: "06",
-			type: {
-				id: "PERAN BELAKANG (PEMBERI IRAMA BURITAN)",
-				en: "REAR ROLE (STERN RHYTHM MASTER)"
-			},
-			title: {
-				id: "Tukang Onjai",
-				en: "Tukang Onjai / Stern Rhythm Master"
-			},
-			desc: {
-				id: `Berdiri tegap di ujung paling belakang (buritan) perahu. **Tukang Onjai tidak memegang dayung (paddle)** sama sekali demi memfokuskan seluruh tenaga pada gerakan kinetik perahu.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Fungsi Kinetik</strong>: Bertugas menggoyang-goyangkan badannya secara ritmis naik-turun. Gerakan mengayun ini memanfaatkan daya lentur alami kayu log tunggal perahu (Jalur) untuk mendorong buritan ke depan, membuat perahu meluncur lebih cepat seolah-olah melompat di atas air.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Filosofi</strong>: Melambangkan dorongan motivasi, keseimbangan dinamis dalam menghadapi rintangan, dan pendorong energi tambahan di saat-saat kritis lintasan.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Tanpa Dayung</strong>: Tangan Tukang Onjai dibebaskan (tidak memegang dayung) dan hanya direntangkan untuk menjaga keseimbangan tubuhnya saat melakukan gerakan onjai (bouncing) ekstrem di buritan.</span>
-					 	</li>
-					 </ul>`,
-				en: `Stands at the very stern (rear tip) of the boat. **Tukang Onjai does not hold a paddle (dayung)** to focus their entire energy on the boat's kinetic response.
-					 <ul class="space-y-4 mt-4 list-none text-left">
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Kinetic Function</strong>: Responsible for bouncing their body weight rhythmically up and down. This motion exploits the natural elasticity of the single-log wood (Jalur) to propel the stern forward, letting the boat glide over river ripples.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>Philosophy</strong>: Symbolizes motivational thrust, dynamic balance in overcoming obstacles, and an energy catalyst during race moments.</span>
-					 	</li>
-					 	<li class="flex items-start gap-2.5">
-					 		<span class="text-[#E5A93B] font-bold text-lg leading-none mt-0.5">•</span>
-					 		<span class="text-[#5C6B69] text-base font-medium"><strong>No Paddle</strong>: Their hands are kept free (not holding a paddle) and are extended solely for balance while performing extreme bouncing actions on the narrow stern.</span>
-					 	</li>
-					 </ul>`
-			},
+			type: { id: "Di buritan", en: "At the stern" },
+			title: { id: "Tukang Onjai", en: "Tukang Onjai" },
+			lead: { id: "Berdiri di bagian paling belakang dan memberi dorongan dengan ayunan tubuhnya.", en: "Stands at the very back and adds thrust by rocking their body." },
+			points: [
+				[{ id: "Tugas", en: "Job" }, { id: "Menekan buritan berulang kali, disebut “ma onjai”, supaya jalur melaju kencang dan tetap lurus.", en: "Presses the stern again and again, called “ma onjai”, to keep the jalur fast and straight." }],
+				[{ id: "Rekan", en: "Partner" }, { id: "Tukang pinggang bertugas sebagai juru mudi.", en: "The tukang pinggang acts as helmsman." }],
+			],
 			badge: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<circle cx="50" cy="50" r="45" stroke="#E5A93B" stroke-width="3" stroke-dasharray="6,4" />
 				<!-- Bouncing wave ripples representing kinetic body weight motion -->
@@ -777,7 +579,7 @@
 				<path d="M 25,60 C 35,50 45,70 55,60 C 65,50 75,70 75,70" stroke="#C83E4D" stroke-width="4.5" stroke-linecap="round" fill="none" />
 				<path d="M 35,30 Q 50,15 65,30" stroke="#E5A93B" stroke-width="3.5" fill="none" stroke-linecap="round" />
 			</svg>`
-		}
+		},
 	};
 
 	// DOM Elements Selection
@@ -791,13 +593,13 @@
 	
 	const boatViewerScroll = document.getElementById('boatViewerScroll');
 	const boatPerspective = document.getElementById('boatPerspective');
-	const scrollProgress = document.querySelector('.scroll-progress');
+	const scrollProgress = document.querySelector('.scroll-progress') as HTMLElement;
 
 	// Active role state
 	let activeRole = 'tari';
 
 	// Function to update the information board
-	function selectRole(roleId) {
+	function selectRole(roleId: string) {
 		if (!roleDatabase[roleId]) return;
 		activeRole = roleId;
 		const data = roleDatabase[roleId];
@@ -805,28 +607,13 @@
 		// Update watermarks and text headers
 		if (cardWatermark) cardWatermark.textContent = data.num;
 		
-		// Set bilingual title
-		if (cardRoleTitle) {
-			cardRoleTitle.innerHTML = `
-				<span class="lang-id">${data.title.id}</span>
-				<span class="lang-en">${data.title.en}</span>
-			`;
-		}
-
-		// Set bilingual category label
-		if (cardRoleType) {
-			cardRoleType.innerHTML = `
-				<span class="lang-id">${data.type.id}</span>
-				<span class="lang-en">${data.type.en}</span>
-			`;
-		}
-
-		// Set bilingual description
+		if (cardRoleTitle) cardRoleTitle.innerHTML = both(data.title);
+		if (cardRoleType) cardRoleType.innerHTML = both(data.type);
 		if (cardDescBody) {
-			cardDescBody.innerHTML = `
-				<div class="lang-id">${data.desc.id}</div>
-				<div class="lang-en">${data.desc.en}</div>
-			`;
+			cardDescBody.innerHTML = `<p class="text-lg text-[#1C2625]">${both(data.lead)}</p>
+				<dl class="mt-6 grid gap-5 md:grid-cols-2">${data.points
+					.map(([label, text]) => `<div><dt class="font-bold text-[#0C3E3B]">${both(label)}</dt><dd class="mt-1">${both(text)}</dd></div>`)
+					.join('')}</dl>`;
 		}
 
 		// Inject SVG illustration into badge
@@ -836,6 +623,7 @@
 
 		// 1. Update Active Tab styling (using Tailwind classes directly for clean state)
 		roleTabs.forEach(tab => {
+			tab.setAttribute('aria-pressed', String(tab.getAttribute('data-role') === roleId));
 			if (tab.getAttribute('data-role') === roleId) {
 				tab.classList.add('bg-[#0C3E3B]', 'text-white', 'border-[#0C3E3B]');
 				tab.classList.remove('bg-white', 'text-black', 'border-[#0C3E3B]/5');
@@ -865,7 +653,7 @@
 				
 				// Run centering with error protection
 				try {
-					centerHotspotInView(hotspot);
+					centerHotspotInView(hotspot as HTMLElement);
 				} catch (err) {
 					console.error("Failed to center hotspot:", err);
 				}
@@ -876,7 +664,7 @@
 		});
 
 		// 3. Trigger card transition animation
-		const card = document.querySelector('.anatomy-content-card');
+		const card = document.querySelector('.anatomy-content-card') as HTMLElement;
 		if (card) {
 			card.style.transform = 'scale(0.98)';
 			card.style.opacity = '0.7';
@@ -888,7 +676,7 @@
 	}
 
 	// Helper to center active hotspot horizontally using native scrolling
-	function centerHotspotInView(hotspotElement) {
+	function centerHotspotInView(hotspotElement: HTMLElement) {
 		if (!boatViewerScroll || !hotspotElement) return;
 		
 		const containerWidth = boatViewerScroll.clientWidth;

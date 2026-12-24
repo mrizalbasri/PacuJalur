@@ -1,6 +1,6 @@
 # Pacu Jalur — Preserving Heritage Through Design (Culture Verse)
 
-> Sebuah landing page edukatif-promosional premium yang mengangkat **Pacu Jalur**, tradisi dayung perahu panjang bersejarah dari Kuantan Singingi, Riau — ditetapkan sebagai Warisan Budaya Takbenda (WBTb) Nasional Indonesia sejak 2014.
+> Sebuah landing page edukatif-promosional premium yang mengangkat **Pacu Jalur**, tradisi dayung perahu panjang bersejarah dari Kuantan Singingi, Riau — ditetapkan sebagai Warisan Budaya Takbenda (WBTb) Indonesia pada 2015 (SK 186/M/2015).
 
 Dibuat khusus untuk **SDGs Creative Web Competition — BytesFest 2026**
 * **Sub Tema:** *Culture Verse — Preserving Heritage Through Design* (SDG 11 - Kota dan Pemukiman yang Berkelanjutan)
@@ -13,8 +13,8 @@ Dibuat khusus untuk **SDGs Creative Web Competition — BytesFest 2026**
 Desain landing page ini dirancang dengan gaya **Editorial Premium** menggunakan sentuhan budaya khas Melayu Riau:
 - **Palet Warna Budaya:** Warna dasar krem hangat (`#F4F3EE`), emerald hijau tua khas Melayu (`#0C3E3B`), aksen merah berani (`#C83E4D`), dan emas kejayaan (`#E5A93B`).
 - **Watermark Tenun Songket Riau:** Pola geometris Songket Melayu tradisional yang diintegrasikan secara elegan menggunakan data-URI SVG ringan sebagai latar belakang.
-- **Ornamen Pucuk Rebung:** Ilustrasi ornamen tradisional Melayu *Pucuk Rebung* (simbol pertumbuhan dan kekuatan gotong royong) disematkan pada kartu-kartu informasi.
-- **Glassmorphism Modern:** Penerapan efek frosted-glass (`backdrop-filter: blur`) pada komponen kartu interaktif untuk menghadirkan kesan mewah dan kontemporer bagi juri.
+- **Ornamen Pucuk Rebung:** Ilustrasi ornamen tradisional Melayu *Pucuk Rebung* (simbol pertumbuhan dan kekuatan gotong royong) menjadi pembatas antarbagian.
+- **Foto Asli:** Foto festival 2025 dan arsip KITLV 1927 berlisensi Creative Commons, dengan kredit di bagian Sumber.
 
 ---
 
@@ -31,10 +31,12 @@ Sesuai dengan **Ketentuan Karya Poin 5** kompetisi BytesFest 2026:
 - [x] **Akurasi Budaya:** Bebas dari kesalahan istilah populer (menggunakan "perahu panjang tradisional", bukan "perahu naga" yang merupakan tradisi lain).
 - [x] **Bilingual Toggle (ID/EN):** Perpindahan bahasa instan menggunakan tombol geser *pill slider* yang interaktif.
 - [x] **Jam Live WIB:** Penunjuk waktu lokal Tepian Narosa, Kuantan Singingi yang berjalan secara real-time.
-- [x] **Linimasa Sejarah 400 Tahun:** Slider horizontal visual dengan kontrol navigasi kustom dan efek gradasi tepi (*gradient mask fade*) yang melacak sejarah jalur dari Abad ke-17 hingga era viralitas global.
-- [x] **Interactive Anatomy Explorer:** Membedah 4 peran penting kru di atas perahu (Tukang Concang, Tukang Onjai, Tukang Tari, dan Tukang Pinggang) menggunakan panel tab interaktif.
-- [x] **Elders Philosophy Testimonials:** Kumpulan kutipan mendalam dari pemuka adat setempat tentang filosofi gotong-royong.
-- [x] **SDG Impact Grid:** Pemetaan visual manfaat festival terhadap target SDG 15 (Konservasi), SDG 11 (Warisan Budaya), SDG 8 (Ekonomi Lokal), dan SDG 16 (Kohesi Sosial).
+- [x] **Lini Masa Sejarah:** Dari perahu angkut abad ke-17 sampai Pacu Jalur viral pada 2025.
+- [x] **Enam Tahap Pembuatan Jalur:** Dari rapek banjar sampai turun mandi, dirangkum dari penelitian Universitas Riau.
+- [x] **Penjelajah Peran:** Enam bagian jalur (Tukang Tari, Tukang Concang, Jalur, Anak Pacu, Dayung, Tukang Onjai) pada ilustrasi interaktif.
+- [x] **Pantun Adat:** Pantun pembuatan jalur beserta maknanya.
+- [x] **Dampak SDG:** Target 11.4 (warisan budaya), 8.9 (wisata berkelanjutan), dan 15.2 (hutan lestari).
+- [x] **Sumber Terbuka:** Daftar rujukan tulisan dan kredit foto tercantum di halaman.
 
 ---
 
@@ -46,18 +48,21 @@ Proyek ini telah direfaktorisasi dari berkas tunggal menjadi struktur komponen A
 .
 ├── src/
 │   ├── components/
-│   │   ├── Hero.astro         # Navbar, jam WIB, bilingual toggle, & visual Hero
-│   │   ├── History.astro      # Grid sejarah & linimasa sejarah 400 tahun
-│   │   ├── Anatomy.astro      # Panel tab peran kru perahu Jalur
-│   │   ├── Philosophy.astro   # Testimoni & kutipan adat gotong-royong
-│   │   ├── Benefits.astro     # Grid dampak festival terhadap SDGs
-│   │   └── Footer.astro       # CTA newsletter form & footer pacu jalur
+│   │   ├── Hero.astro         # Navbar, jam WIB, bilingual toggle, & hero
+│   │   ├── History.astro      # Fakta kunci & lini masa
+│   │   ├── Making.astro       # Enam tahap pembuatan jalur
+│   │   ├── Anatomy.astro      # Peran di atas jalur
+│   │   ├── Philosophy.astro   # Pantun adat & nilai
+│   │   ├── Benefits.astro     # Dampak terhadap SDG
+│   │   ├── Footer.astro       # Tentang, sumber, & footer
+│   │   ├── Logo.astro         # Logo jalur & pucuk rebung
+│   │   └── T.astro            # Teks dwibahasa ID/EN
 │   ├── layouts/
 │   │   └── Layout.astro       # Template HTML dasar & CSS Variables global
 │   └── pages/
 │       └── index.astro        # Berkas halaman utama (hanya mengimpor komponen)
 ├── public/
-│   └── images/                # Aset gambar orisinal Pacu Jalur hasil generate AI
+│   └── images/                # Foto Pacu Jalur (.webp)
 ├── astro.config.mjs           # Konfigurasi Astro
 ├── README.md
 └── DESIGN.md                  # Dokumen konsep visual & filosofi detail

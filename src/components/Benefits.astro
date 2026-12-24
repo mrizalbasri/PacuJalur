@@ -1,102 +1,112 @@
 ---
 // src/components/Benefits.astro
+import T from './T.astro';
+
+const others = [
+	{
+		sdg: 'SDG 8.9',
+		title: ['Wisata yang menghidupi warga', 'Tourism that supports residents'],
+		text: [
+			'Saat festival, warung, UMKM, dan penginapan di Kuantan Singingi ikut ramai. Pariwisata berkelanjutan berarti hasilnya kembali ke warga dan produk lokal.',
+			'During the festival, food stalls, small businesses and guesthouses in Kuantan Singingi fill up. Sustainable tourism means the income returns to local people and products.',
+		],
+	},
+	{
+		sdg: 'SDG 15.2',
+		title: ['Tidak ada jalur tanpa hutan', 'No forest, no jalur'],
+		text: [
+			'Setiap jalur butuh satu pohon besar. Kini kayu tidak boleh ditebang sembarangan dan jenis yang dilindungi dilarang. Menjaga hutan berarti menjaga tradisi ini.',
+			'Every jalur needs one great tree. Today timber cannot be cut freely and protected species are off limits. Caring for the forest keeps the tradition alive.',
+		],
+	},
+];
 ---
 
-<!-- DETAILS / IMPACT SECTION -->
-<section id="benefits" class="section benefits-section reveal">
-	<div class="benefits-header">
-		<div class="benefits-badge">
-			<span class="lang-id">MANFAAT & DAMPAK STRATEGIS</span>
-			<span class="lang-en">BENEFITS & STRATEGIC IMPACT</span>
-		</div>
-		<h2 class="section-title">
-			<span class="lang-id">Melestarikan budaya, memajukan daerah</span>
-			<span class="lang-en">Preserving heritage, developing region</span>
-		</h2>
-	</div>
+<!-- SDG IMPACT -->
+<section id="benefits" class="section reveal">
+	<h2 class="section-title"><T id="Menjaga budaya, menjaga masa depan" en="Keep the culture, keep the future" /></h2>
 
-	<div class="benefits-grid">
-		<!-- Card 1: Wide (Top Left) -->
-		<div class="benefit-card card-wide glass-card">
-			<div class="card-content-wrap">
-				<div class="card-header-row">
-					<h3 class="card-title">
-						<span class="lang-id">Menjaga Ekosistem Hutan & Sungai Kuantan secara Lestari</span>
-						<span class="lang-en">Sustaining Kuantan River & Forest Ecosystems</span>
-					</h3>
-					<!-- Language display icon wrapper -->
-					<div class="card-mini-lang">
-						<span>ID</span>
-						<span>•</span>
-						<span>EN</span>
-					</div>
-				</div>
-				
-				<div class="card-footer-row">
-					<div class="card-tags">
-						<span class="card-tag-item">(ECO-SYSTEM)</span>
-						<span class="card-tag-item">(CONSERVATION)</span>
-					</div>
-					<div class="mini-photo-circle">
-						<img src="/images/aerial.png" alt="Pemandangan udara barisan perahu Pacu Jalur berlaga di Sungai Kuantan / Aerial view of Pacu Jalur boats racing on Kuantan River" />
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- Card 2: Tall (Right) -->
-		<div class="benefit-card card-tall">
-			<div class="card-content-wrap">
-				<button class="plus-btn" aria-label="Detail Nilai Gotong Royong / Details of Collaboration Value">+</button>
-				<div class="card-bottom-info">
-					<h3 class="card-title">
-						<span class="lang-id">Menanamkan Nilai Gotong Royong pada Generasi Masa Kini</span>
-						<span class="lang-en">Instilling Mutual Cooperation in the Modern Youth</span>
-					</h3>
-					<div class="card-tags">
-						<span class="card-tag-item">(COMMUNITY)</span>
-						<span class="card-tag-item">(HERITAGE)</span>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- Card 3: Bottom Left 1 -->
-		<div class="benefit-card card-square glass-card">
-			<div class="card-content-wrap">
-				<a href="#subscribe" class="arrow-btn-card" aria-label="Dukungan Ekonomi & Pariwisata / Support Economy & Tourism">
-					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-				</a>
-				<div class="card-bottom-info">
-					<h3 class="card-title">
-						<span class="lang-id">Revitalisasi Ekonomi Kreatif & Pariwisata Tepian Narosa</span>
-						<span class="lang-en">Revitalizing Creative Economy & Tourism in Tepian Narosa</span>
-					</h3>
-					<div class="card-tags">
-						<span class="card-tag-item">(ECO-TOURISM)</span>
-						<span class="card-tag-item">(LOCAL ECONOMY)</span>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- Card 4: Bottom Left 2 -->
-		<div class="benefit-card card-square glass-card">
-			<div class="card-content-wrap">
-				<a href="#subscribe" class="arrow-btn-card" aria-label="Dukungan Kohesi Sosial / Support Social Cohesion">
-					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-				</a>
-				<div class="card-bottom-info">
-					<h3 class="card-title">
-						<span class="lang-id">Mendorong Kohesi Sosial & Sportivitas Lintas Komunitas</span>
-						<span class="lang-en">Fostering Social Cohesion & Unity Across Communities</span>
-					</h3>
-					<div class="card-tags">
-						<span class="card-tag-item">(HARMONY)</span>
-						<span class="card-tag-item">(SOCIAL COHESION)</span>
-					</div>
-				</div>
-			</div>
-		</div>
+	<div class="impact-grid">
+		<article class="impact-main songket-edge">
+			<p class="sdg">SDG 11.4</p>
+			<h3><T id="Melindungi warisan budaya" en="Protecting cultural heritage" /></h3>
+			<p>
+				<T
+					id="Target 11.4 mengajak dunia melindungi warisan budaya dan alam. Pacu Jalur tetap hidup karena dikerjakan bersama: anak-anak menari di haluan, pemuda mendayung, dan orang tua mewariskan cara membuat jalur."
+					en="Target 11.4 calls on the world to protect cultural and natural heritage. Pacu Jalur survives because it is shared: children dance at the prow, the young row, and elders pass on how a jalur is made."
+				/>
+			</p>
+		</article>
+		{others.map((o) => (
+			<article class="impact-card">
+				<p class="sdg">{o.sdg}</p>
+				<h3><T id={o.title[0]} en={o.title[1]} /></h3>
+				<p><T id={o.text[0]} en={o.text[1]} /></p>
+			</article>
+		))}
 	</div>
 </section>
+
+<style>
+	.impact-grid {
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 1.5rem;
+		margin-top: 3.5rem;
+	}
+	.impact-main,
+	.impact-card {
+		border-radius: 28px;
+		padding: 2.5rem;
+	}
+	.impact-main {
+		grid-row: span 2;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		color: white;
+		background: var(--color-primary);
+	}
+	.impact-card {
+		background: var(--color-card);
+		border: 1px solid rgba(12, 62, 59, 0.1);
+	}
+	.sdg {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		color: var(--color-accent-1);
+	}
+	.impact-main .sdg {
+		color: var(--color-accent-2);
+	}
+	h3 {
+		font-size: 1.6rem;
+		margin: 0.35rem 0 0.85rem;
+	}
+	.impact-main h3 {
+		font-size: clamp(2.1rem, 4vw, 3.25rem);
+	}
+	.impact-main p:last-child {
+		font-size: 1.1rem;
+	}
+	.impact-card h3 {
+		color: var(--color-primary);
+	}
+	.impact-card p:last-child {
+		color: var(--color-text-muted);
+	}
+	@media (max-width: 900px) {
+		.impact-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 600px) {
+		.impact-main,
+		.impact-card {
+			padding: 2rem 1.5rem;
+		}
+		.impact-main {
+			padding-top: 4rem;
+		}
+	}
+</style>

@@ -1,214 +1,127 @@
 ---
 // src/components/History.astro
+import T from './T.astro';
+
+const milestones = [
+	{
+		year: ['Abad ke-17', '17th century'],
+		title: ['Perahu angkut', 'A working boat'],
+		text: [
+			'Jalur dipakai warga Rantau Kuantan untuk bepergian dan mengangkut barang di sepanjang Batang Kuantan.',
+			'People of Rantau Kuantan used the jalur to travel and carry goods along the Batang Kuantan river.',
+		],
+	},
+	{
+		year: ['Sebelum Belanda', 'Before the Dutch'],
+		title: ['Berebut marewa', 'Racing for the marewa'],
+		text: [
+			'Pemenang pacu perahu di Teluk Kuantan mendapat marewa, bendera segitiga warna-warni berenda.',
+			'Race winners in Teluk Kuantan received a marewa, a colourful triangular flag with lace edging.',
+		],
+	},
+	{
+		year: ['Awal 1900-an', 'Early 1900s'],
+		title: ['Pesta masa kolonial', 'A colonial celebration'],
+		text: [
+			'Lomba digelar untuk hari lahir Ratu Wilhelmina, 31 Agustus. Salah satu sumber mencatat tahun 1903.',
+			"Races marked Queen Wilhelmina's birthday on 31 August. One source dates the first to 1903.",
+		],
+	},
+	{
+		year: ['Setelah 1945', 'After 1945'],
+		title: ['Milik kemerdekaan', 'Claimed for independence'],
+		text: [
+			'Pacu Jalur tidak lagi untuk ratu Belanda. Lomba menjadi bagian dari perayaan kemerdekaan setiap Agustus.',
+			'No longer held for a Dutch queen, the race became part of the August independence celebrations.',
+		],
+	},
+	{
+		year: ['2015', '2015'],
+		title: ['Warisan Budaya Takbenda', 'National heritage status'],
+		text: [
+			'Pemerintah menetapkan Pacu Jalur sebagai Warisan Budaya Takbenda Indonesia melalui SK 186/M/2015.',
+			'The government listed Pacu Jalur as Indonesian Intangible Cultural Heritage under decree 186/M/2015.',
+		],
+	},
+	{
+		year: ['2025', '2025'],
+		title: ['Dikenal dunia', 'Known worldwide'],
+		text: [
+			'Tarian anak coki di ujung haluan ditiru banyak orang di media sosial lewat tren “aura farming”.',
+			'The prow dance of the anak coki was copied around the world in the “aura farming” trend.',
+		],
+	},
+];
 ---
 
 <!-- HISTORY & TIMELINE SECTION -->
 <section id="history" class="section history-section reveal">
 	<div class="section-header">
-		<h2 class="section-title">
-			<span class="lang-id">Perjalanan Jalur Melintasi Zaman</span>
-			<span class="lang-en">The Journey of Jalur Through Time</span>
-		</h2>
-		<a href="#anatomy" class="circular-arrow-btn" aria-label="Selanjutnya">
-			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-		</a>
+		<h2 class="section-title"><T id="Dari perahu angkut menjadi kebanggaan Riau" en="From working boat to the pride of Riau" /></h2>
 	</div>
 
 	<div class="history-grid">
-		<!-- Left Column: Rating & Info -->
-		<div class="history-left">
-			<div class="rating-container">
-				<div class="rating-badge">
-					<span class="star">★</span>
-					<span class="rating-score">4.9</span>
-				</div>
-				<p class="rating-label">
-					<span class="lang-id">Warisan Takbenda Indonesia</span>
-					<span class="lang-en">Indonesian Intangible Heritage</span>
-				</p>
-			</div>
-			
-			<div class="author-card glass-card">
-				<div class="avatar-wrapper">
-					<div class="avatar-placeholder">DP</div>
-					<span class="badge-dot"></span>
-				</div>
-				<div>
-					<h4 class="author-name">Datuk Panglimo</h4>
-					<p class="author-role">
-						<span class="lang-id">Pawang Jalur Kuantan</span>
-						<span class="lang-en">Kuantan Boat Shaman</span>
-					</p>
-				</div>
-			</div>
+		<div class="fact">
+			<p class="stat-number">2015</p>
+			<p class="stat-desc"><T id="Ditetapkan sebagai Warisan Budaya Takbenda Indonesia dari Provinsi Riau" en="Listed as Indonesian Intangible Cultural Heritage from Riau Province" /></p>
 		</div>
 
-		<!-- Center Column: Carving Image with Glass Overlay -->
-		<div class="history-center">
-			<div class="image-card">
-				<img src="/images/ukiran.png" alt="Ukiran tradisional khas Melayu Riau pada lambung perahu Pacu Jalur / Traditional Riau Malay wood carvings on the Pacu Jalur boat hull" class="carving-img" />
-				<div class="image-overlay-card glass-card">
-					<div class="overlay-details">
-						<h3 class="overlay-title">Siposan Rimbo</h3>
-						<p class="overlay-subtitle">
-							<span class="lang-id">Jalur Juara Legendaris</span>
-							<span class="lang-en">Legendary Champion Boat</span>
-						</p>
-					</div>
-					<button class="info-btn" aria-label="Info" title="Detail Jalur">i</button>
-				</div>
-			</div>
-		</div>
+		<figure class="image-card">
+			<img src="/images/arsip-1927.webp" width="1200" height="776" loading="lazy" alt="Foto hitam putih lomba perahu panjang di Batang Kuantan dengan deretan pohon kelapa di tepian" class="archive-img" />
+			<figcaption>
+				<T id="Lomba perahu di Batang Kuantan, Taluk. Arsip KITLV, terbit 1927." en="A boat race on the Batang Kuantan at Taluk. KITLV archive, published 1927." />
+			</figcaption>
+		</figure>
 
-		<!-- Right Column: Stats -->
-		<div class="history-right">
-			<div class="stat-card glass-card">
-				<h3 class="stat-number">100k+</h3>
-				<p class="stat-desc">
-					<span class="lang-id">Penonton berkumpul memadati Tepian Narosa setiap bulan Agustus</span>
-					<span class="lang-en">Spectators pack Tepian Narosa every single August</span>
-				</p>
-			</div>
-			<div class="action-badges">
-				<a href="#anatomy" class="capsule-link" aria-label="Lihat Panduan Anatomi Perahu / View Boat Anatomy Guide">
-					<span class="lang-id">PANDUAN ANATOMI PERAHU</span>
-					<span class="lang-en">BOAT ANATOMY GUIDE</span>
-				</a>
-				<span class="adventure-tag">CULTURE & SPECTACLE</span>
-			</div>
+		<div class="fact">
+			<p class="stat-number">204</p>
+			<p class="stat-desc"><T id="Jalur dari Riau, Jambi, dan Sumatera Barat bertanding di Tepian Narosa pada 2026" en="Jalur from Riau, Jambi and West Sumatra raced at Tepian Narosa in 2026" /></p>
 		</div>
 	</div>
 
-	<!-- Cultural Timeline (SDG 11 - Culture Verse Core) -->
 	<div class="cultural-timeline-wrapper">
 		<div class="timeline-scroll-indicator">
-			<button class="timeline-nav-btn prev-btn" aria-label="Scroll Left" title="Sebelumnya">
-				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+			<button class="timeline-nav-btn prev-btn" aria-label="Geser lini masa ke kiri / Scroll timeline left">
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
 			</button>
-			<span class="timeline-indicator-title">
-				<span class="lang-id">Lini Masa Sejarah</span>
-				<span class="lang-en">Historical Timeline</span>
-			</span>
-			<button class="timeline-nav-btn next-btn" aria-label="Scroll Right" title="Selanjutnya">
-				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+			<h3 class="timeline-indicator-title"><T id="Lini masa" en="Timeline" /></h3>
+			<button class="timeline-nav-btn next-btn" aria-label="Geser lini masa ke kanan / Scroll timeline right">
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
 			</button>
 		</div>
 
-		<div class="timeline-track">
-			<div class="timeline-prog-line"></div>
-			
-			<!-- Milestone 1 -->
-			<div class="timeline-node">
-				<div class="timeline-dot"></div>
-				<div class="timeline-year">Abad ke-17</div>
-				<div class="timeline-box glass-card">
-					<h4 class="timeline-box-title">
-						<span class="lang-id">Sarana Transportasi Purba</span>
-						<span class="lang-en">Ancient Transportation</span>
-					</h4>
-					<p class="timeline-box-text">
-						<span class="lang-id">Jalur kayu utuh log tunggal raksasa berfungsi sebagai alat penghubung vital desa di sepanjang Sungai Kuantan.</span>
-						<span class="lang-en">Giant single-log wooden boats served as the primary transport connecting villages along Kuantan River.</span>
-					</p>
-				</div>
-			</div>
-			
-			<!-- Milestone 2 -->
-			<div class="timeline-node">
-				<div class="timeline-dot"></div>
-				<div class="timeline-year">1903</div>
-				<div class="timeline-box glass-card">
-					<h4 class="timeline-box-title">
-						<span class="lang-id">Kelahiran Ajang Lomba</span>
-						<span class="lang-en">Birth of the Competition</span>
-					</h4>
-					<p class="timeline-box-text">
-						<span class="lang-id">Mulai bertransformasi menjadi ajang perlombaan resmi di Teluk Kuantan, melahirkan tradisi pacu dayung.</span>
-						<span class="lang-en">Transformed into an official racing festival in Teluk Kuantan, giving rise to the rowing competition.</span>
-					</p>
-				</div>
-			</div>
-			
-			<!-- Milestone 3 -->
-			<div class="timeline-node">
-				<div class="timeline-dot"></div>
-				<div class="timeline-year">1945</div>
-				<div class="timeline-box glass-card">
-					<h4 class="timeline-box-title">
-						<span class="lang-id">Simbol Kemerdekaan RI</span>
-						<span class="lang-en">Symbol of Independence</span>
-					</h4>
-					<p class="timeline-box-text">
-						<span class="lang-id">Diintegrasikan dengan perayaan proklamasi kemerdekaan nasional guna memupuk persatuan sosial warga.</span>
-						<span class="lang-en">Integrated with national independence celebrations to foster community solidarity and patriotism.</span>
-					</p>
-				</div>
-			</div>
-			
-			<!-- Milestone 4 -->
-			<div class="timeline-node">
-				<div class="timeline-dot"></div>
-				<div class="timeline-year">2014</div>
-				<div class="timeline-box glass-card">
-					<h4 class="timeline-box-title">
-						<span class="lang-id">Pengakuan WBTb Nasional</span>
-						<span class="lang-en">Intangible Heritage Status</span>
-					</h4>
-					<p class="timeline-box-text">
-						<span class="lang-id">Resmi diakui negara sebagai Warisan Budaya Takbenda (WBTb) Nasional oleh Kemendikbud RI.</span>
-						<span class="lang-en">Legally designated as a National Intangible Cultural Heritage by the Indonesian Ministry of Education.</span>
-					</p>
-				</div>
-			</div>
-
-			<!-- Milestone 5 -->
-			<div class="timeline-node">
-				<div class="timeline-dot"></div>
-				<div class="timeline-year">Kini</div>
-				<div class="timeline-box glass-card highlight-node">
-					<h4 class="timeline-box-title">
-						<span class="lang-id">Warisan Dunia & Viralitas</span>
-						<span class="lang-en">Global Heritage & Virality</span>
-					</h4>
-					<p class="timeline-box-text">
-						<span class="lang-id">Viral global berkat gerakan tari keseimbangan atletik anak pacu di ujung perahu, memukau audiens dunia.</span>
-						<span class="lang-en">Gained international spotlight through the athletic balancing dance at the prow, captivating global audiences.</span>
-					</p>
-				</div>
-			</div>
-		</div>
+		<ol class="timeline-track" tabindex="0" aria-label="Lini masa Pacu Jalur / Pacu Jalur timeline">
+			{milestones.map((m) => (
+				<li class="timeline-node">
+					<div class="timeline-dot"></div>
+					<p class="timeline-year"><T id={m.year[0]} en={m.year[1]} /></p>
+					<div class="timeline-box glass-card">
+						<h4 class="timeline-box-title"><T id={m.title[0]} en={m.title[1]} /></h4>
+						<p class="timeline-box-text"><T id={m.text[0]} en={m.text[1]} /></p>
+					</div>
+				</li>
+			))}
+		</ol>
 	</div>
 </section>
 
 <script>
 	// ponytail: scroll timeline slider smoothly with prev/next buttons
 	const timelineTrack = document.querySelector('.timeline-track');
-	const prevTimelineBtn = document.querySelector('.cultural-timeline-wrapper .prev-btn') as HTMLElement;
-	const nextTimelineBtn = document.querySelector('.cultural-timeline-wrapper .next-btn') as HTMLElement;
+	const prevTimelineBtn = document.querySelector('.prev-btn') as HTMLButtonElement;
+	const nextTimelineBtn = document.querySelector('.next-btn') as HTMLButtonElement;
 
 	if (timelineTrack && prevTimelineBtn && nextTimelineBtn) {
-		prevTimelineBtn.addEventListener('click', () => {
-			timelineTrack.scrollBy({ left: -320, behavior: 'smooth' });
-		});
-		nextTimelineBtn.addEventListener('click', () => {
-			timelineTrack.scrollBy({ left: 320, behavior: 'smooth' });
-		});
+		prevTimelineBtn.addEventListener('click', () => timelineTrack.scrollBy({ left: -320 }));
+		nextTimelineBtn.addEventListener('click', () => timelineTrack.scrollBy({ left: 320 }));
 
-		// Hide/fade buttons based on scroll position
-		const updateBtnVisibility = () => {
-			const scrollLeft = timelineTrack.scrollLeft;
-			const maxScrollLeft = timelineTrack.scrollWidth - timelineTrack.clientWidth;
-			
-			prevTimelineBtn.style.opacity = scrollLeft <= 10 ? '0.3' : '1';
-			prevTimelineBtn.style.pointerEvents = scrollLeft <= 10 ? 'none' : 'auto';
-			
-			nextTimelineBtn.style.opacity = scrollLeft >= maxScrollLeft - 10 ? '0.3' : '1';
-			nextTimelineBtn.style.pointerEvents = scrollLeft >= maxScrollLeft - 10 ? 'none' : 'auto';
+		const updateButtons = () => {
+			const max = timelineTrack.scrollWidth - timelineTrack.clientWidth;
+			prevTimelineBtn.disabled = timelineTrack.scrollLeft <= 10;
+			nextTimelineBtn.disabled = timelineTrack.scrollLeft >= max - 10;
 		};
-
-		timelineTrack.addEventListener('scroll', updateBtnVisibility);
-		window.addEventListener('resize', updateBtnVisibility);
-		// Initial call
-		setTimeout(updateBtnVisibility, 300);
+		timelineTrack.addEventListener('scroll', updateButtons);
+		window.addEventListener('resize', updateButtons);
+		updateButtons();
 	}
 </script>

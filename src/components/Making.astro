@@ -1,0 +1,165 @@
+---
+// src/components/Making.astro
+import T from './T.astro';
+
+const steps = [
+	{
+		name: 'Rapek Banjar',
+		gloss: ['Musyawarah kampung', 'The village meeting'],
+		text: [
+			'Seluruh kampung diundang bermusyawarah. Mereka membentuk pengurus yang dipimpin partuo, orang yang dituakan.',
+			'The whole village is invited. Together they form a committee led by the partuo, a respected elder.',
+		],
+		art: '<circle cx="36" cy="26" r="6"/><circle cx="60" cy="18" r="6"/><circle cx="84" cy="26" r="6"/><path d="M26 48c0-8 4-13 10-13s10 5 10 13M50 40c0-8 4-13 10-13s10 5 10 13M74 48c0-8 4-13 10-13s10 5 10 13M18 56h84"/>',
+	},
+	{
+		name: 'Manobang',
+		gloss: ['Mencari dan menebang kayu', 'Finding and felling the tree'],
+		text: [
+			'Dicari kayu tua yang tahan air, seperti banio, kure, atau tonam. Dukun jalur berdoa sebelum pohon ditebang.',
+			'They look for old, water-resistant timber such as banio, kure or tonam. A jalur shaman prays before the felling.',
+		],
+		art: '<path d="M54 58V30M66 58V30M54 46l7 3-7 3"/><path d="M60 6c-14 0-20 8-18 15 2 8 10 10 18 10s16-2 18-10c2-7-4-15-18-15zM18 58h84"/>',
+	},
+	{
+		name: 'Mencaruk',
+		gloss: ['Mengeruk batang', 'Hollowing the log'],
+		text: [
+			'Tukang jalur mengeruk satu batang utuh sampai berongga. Tebal dindingnya harus seimbang di semua sisi.',
+			'The boatbuilder hollows out one whole log. The walls must be evenly thick on every side.',
+		],
+		art: '<path d="M14 34h92v14c0 5-4 8-10 8H24c-6 0-10-3-10-8z"/><path d="M24 34c4 10 68 10 72 0M70 30l12-18M76 9l12 7"/>',
+	},
+	{
+		name: 'Maelo',
+		gloss: ['Menarik jalur', 'Hauling the jalur'],
+		text: [
+			'Warga menarik jalur keluar hutan. Dulu memakai rotan besar selama 5 sampai 7 hari, kini sering dibantu alat berat.',
+			'Villagers haul the jalur out of the forest. It once took 5 to 7 days with thick rattan; today machines often help.',
+		],
+		art: '<path d="M58 42h50c0 8-5 12-12 12H68c-6 0-10-4-10-12zM58 44H12"/><circle cx="16" cy="28" r="4"/><circle cx="31" cy="28" r="4"/><circle cx="46" cy="28" r="4"/><path d="M18 34l-6 22M33 34l-6 22M48 34l-6 22"/>',
+	},
+	{
+		name: 'Malayuar',
+		gloss: ['Melayur di atas api', 'Curing over fire'],
+		text: [
+			'Jalur dipanaskan dan diasapi supaya lambungnya mengembang dan bobotnya lebih ringan. Warga datang beramai-ramai.',
+			'The hull is heated and smoked so it opens wider and grows lighter. The whole village comes to watch.',
+		],
+		art: '<path d="M12 16c6 14 90 14 96 0-2 14-10 18-20 18H32c-10 0-18-4-20-18zM36 58c-6-6 0-10 1-15 5 4 8 10 3 15zM58 58c-6-6 0-10 1-15 5 4 8 10 3 15zM80 58c-6-6 0-10 1-15 5 4 8 10 3 15z"/>',
+	},
+	{
+		name: 'Turun Mandi',
+		gloss: ['Masuk ke sungai', 'Into the river'],
+		text: [
+			'Jalur diturunkan ke sungai dengan doa bersama, dan para ibu memasak bubur konji dari ketan. Lalu jalur diukir dan dihias.',
+			'The jalur enters the river with a shared prayer while the mothers cook sticky-rice porridge. Then it is carved and painted.',
+		],
+		art: '<path d="M10 14c6 16 94 16 100 0-2 16-10 22-20 22H30c-10 0-18-6-20-22zM8 46c9-6 17 6 26 0s17 6 26 0 17 6 26 0 17 6 26 0M20 57c9-6 17 6 26 0s17 6 26 0 17 6 26 0"/>',
+	},
+];
+---
+
+<!-- MAKING OF THE JALUR -->
+<section id="making" class="making songket-edge">
+	<div class="making-inner reveal">
+		<h2 class="section-title making-title"><T id="Sebelum berpacu, satu kampung bekerja" en="Before the race, a whole village works" /></h2>
+		<p class="making-lead">
+			<T
+				id="Satu jalur lahir dari satu batang pohon. Inilah enam tahap utamanya, dari hutan sampai ke Batang Kuantan."
+				en="Each jalur begins as a single tree. These are the six main stages, from the forest to the Batang Kuantan."
+			/>
+		</p>
+
+		<ol class="steps">
+			{steps.map((s, i) => (
+				<li class="step">
+					<svg viewBox="0 0 120 64" class="step-art" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.art} />
+					<h3 class="step-name"><span class="step-num">{i + 1}</span>{s.name}</h3>
+					<p class="step-gloss"><T id={s.gloss[0]} en={s.gloss[1]} /></p>
+					<p class="step-text"><T id={s.text[0]} en={s.text[1]} /></p>
+				</li>
+			))}
+		</ol>
+
+		<p class="making-note">
+			<T
+				id="Urutan dan istilahnya bisa berbeda di tiap desa. Tahapan ini dirangkum dari penelitian Universitas Riau."
+				en="The order and names vary between villages. These stages are summarised from University of Riau research."
+			/>
+		</p>
+	</div>
+</section>
+
+<style>
+	.making {
+		background: var(--color-primary);
+		color: var(--color-text-light);
+	}
+	.making-inner {
+		max-width: 1300px;
+		margin: 0 auto;
+		padding: 7rem 2rem;
+	}
+	.making-title {
+		color: white;
+	}
+	.making-lead {
+		margin-top: 1.25rem;
+		max-width: 56ch;
+		font-size: 1.1rem;
+		color: rgba(255, 255, 255, 0.82);
+	}
+	.steps {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 3.5rem 3rem;
+		margin-top: 4rem;
+	}
+	.step {
+		border-top: 1px solid rgba(255, 255, 255, 0.2);
+		padding-top: 1.75rem;
+	}
+	.step-art {
+		width: 120px;
+		height: 64px;
+		color: var(--color-accent-2);
+		margin-bottom: 1.25rem;
+	}
+	.step-name {
+		font-size: 1.6rem;
+	}
+	.step-num {
+		color: var(--color-accent-2);
+		margin-right: 0.6rem;
+	}
+	.step-gloss {
+		margin-top: 0.25rem;
+		font-weight: 600;
+		color: rgba(255, 255, 255, 0.7);
+	}
+	.step-text {
+		margin-top: 0.75rem;
+		color: rgba(255, 255, 255, 0.9);
+	}
+	.making-note {
+		margin-top: 4rem;
+		font-size: 0.9rem;
+		color: rgba(255, 255, 255, 0.7);
+	}
+	@media (max-width: 900px) {
+		.steps {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (max-width: 600px) {
+		.making-inner {
+			padding: 5rem 1.5rem;
+		}
+		.steps {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+	}
+</style>
