@@ -55,7 +55,7 @@ Proyek ini telah direfaktorisasi dari berkas tunggal menjadi struktur komponen A
 │   │   ├── Philosophy.astro   # Pantun adat & nilai
 │   │   ├── Benefits.astro     # Dampak terhadap SDG
 │   │   ├── Footer.astro       # Tentang, sumber, & footer
-│   │   ├── Logo.astro         # Logo jalur & pucuk rebung
+│   │   ├── Logo.astro         # Logo anak coki di haluan
 │   │   └── T.astro            # Teks dwibahasa ID/EN
 │   ├── layouts/
 │   │   └── Layout.astro       # Template HTML dasar & CSS Variables global
