@@ -51,6 +51,7 @@ Proyek ini telah direfaktorisasi dari berkas tunggal menjadi struktur komponen A
 │   │   ├── Hero.astro         # Navbar, jam WIB, bilingual toggle, & hero
 │   │   ├── History.astro      # Fakta kunci & lini masa
 │   │   ├── Making.astro       # Enam tahap pembuatan jalur
+│   │   ├── Flight.astro       # Foto udara: menyusuri jalur & kaca pembesar
 │   │   ├── Anatomy.astro      # Peran di atas jalur
 │   │   ├── Philosophy.astro   # Pantun adat & nilai
 │   │   ├── Benefits.astro     # Dampak terhadap SDG

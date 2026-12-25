@@ -1,0 +1,166 @@
+/*
+ * Scroll-driven motion. The scroll position itself plays these animations, so no script is needed.
+ * Browsers without support, and visitors who prefer reduced motion, get the finished page.
+ */
+.voyage {
+	display: none;
+}
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+
+		/* A small jalur sails along the navbar as the page is read */
+		.voyage {
+			display: block;
+			position: absolute;
+			inset: auto 0 -2px;
+			height: 3px;
+			pointer-events: none;
+		}
+		.voyage::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: var(--color-accent-2);
+			transform-origin: left;
+			animation: voyage-trail linear both;
+			animation-timeline: scroll(root);
+		}
+		.voyage svg {
+			position: absolute;
+			left: 0;
+			bottom: -5px;
+			width: 58px;
+			height: 22px;
+			animation: voyage-boat linear both;
+			animation-timeline: scroll(root);
+		}
+
+		/* Hero: the photo closes in and trails behind the headline */
+		.hero-image-wrapper .hero-img {
+			transform-origin: 55% 60%;
+			animation: hero-zoom linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 100vh;
+		}
+		.hero-image-container {
+			animation: hero-parallax linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 100vh;
+		}
+
+		/* Headings and text blocks rise into place */
+		.section-title,
+		#anatomy h2,
+		.fact,
+		.pantun .line,
+		.meaning li,
+		.step,
+		.impact-card,
+		.footer-cols > * {
+			animation: rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 130%;
+		}
+		.section-title,
+		#anatomy h2 {
+			animation-range: entry 0% cover 28%;
+		}
+
+		/* History: the archive photo opens like a shutter, the timeline drifts in from the right */
+		.image-card .archive-img {
+			animation: shutter linear both;
+			animation-timeline: view();
+			animation-range: entry 10% cover 45%;
+		}
+		.cultural-timeline-wrapper {
+			view-timeline: --timeline block;
+		}
+		/* Children move, not the nodes, so scroll snapping keeps its place */
+		.timeline-node > * {
+			animation: drift-in linear both;
+			animation-timeline: --timeline;
+			animation-range: entry 0% cover 38%;
+		}
+		.timeline-node:nth-child(2) { --from: 180px; }
+		.timeline-node:nth-child(3) { --from: 300px; }
+		.timeline-node:nth-child(n + 4) { --from: 420px; }
+
+		/* Making: each drawing is sketched line by line */
+		.step-art :is(path, circle) {
+			stroke-dasharray: 320;
+			animation: sketch linear both;
+			animation-timeline: --step;
+			animation-range: entry 70% cover 55%;
+		}
+		.step {
+			view-timeline: --step block;
+		}
+
+		/* Crew: the jalur races in from the right, prow first */
+		.stage {
+			view-timeline: --stage block;
+		}
+		.fleet {
+			animation: race-in linear both;
+			animation-timeline: --stage;
+			animation-range: entry 0% entry 85%;
+		}
+
+		/* Impact: the main card grows to full size */
+		.impact-main {
+			animation: grow linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 40%;
+		}
+
+		/* Songket bands slide sideways, like cloth being drawn */
+		.songket-edge::before {
+			animation: songket linear both;
+			animation-timeline: scroll(root);
+		}
+
+		.footer-logo {
+			transform-origin: left bottom;
+			animation: grow linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 140%;
+		}
+	}
+}
+
+@keyframes voyage-trail {
+	from { transform: scaleX(0); }
+}
+@keyframes voyage-boat {
+	from { transform: translateX(-58px); }
+	to { transform: translateX(calc(100vw - 62px)); }
+}
+@keyframes hero-zoom {
+	to { transform: scale(1.22); }
+}
+@keyframes hero-parallax {
+	to { transform: translateY(14vh); }
+}
+@keyframes rise {
+	from { opacity: 0; transform: translateY(56px); }
+}
+@keyframes shutter {
+	from { clip-path: inset(0 50% round 16px); transform: scale(1.08); }
+	to { clip-path: inset(0 0 round 16px); }
+}
+@keyframes drift-in {
+	from { opacity: 0; translate: var(--from, 80px) 0; }
+}
+@keyframes sketch {
+	from { stroke-dashoffset: 320; }
+}
+@keyframes race-in {
+	from { transform: translateX(75%); }
+}
+@keyframes grow {
+	from { opacity: 0.2; transform: scale(0.72); }
+}
+@keyframes songket {
+	to { background-position-x: calc(50% + 720px); }
+}
