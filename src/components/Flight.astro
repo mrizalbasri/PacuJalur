@@ -126,7 +126,9 @@ import T from './T.astro';
 			.flight-photo {
 				--z: 2.8;
 				--pan: calc((var(--z) * var(--iw) - 100vw) / 2);
-				animation: travel linear both;
+				animation-name: travel;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
 				animation-timeline: --flight;
 				animation-range: contain 0% contain 100%;
 			}
@@ -136,7 +138,9 @@ import T from './T.astro';
 			.flight-text p {
 				grid-area: 1 / 1;
 				align-self: end;
-				animation: caption linear both;
+				animation-name: caption;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
 				animation-timeline: --flight;
 			}
 			.flight-text p:nth-child(1) {
