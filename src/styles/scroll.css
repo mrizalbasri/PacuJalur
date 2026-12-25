@@ -23,7 +23,9 @@
 			inset: 0;
 			background: var(--color-accent-2);
 			transform-origin: left;
-			animation: voyage-trail linear both;
+			animation-name: voyage-trail;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 		}
 		.voyage svg {
@@ -32,19 +34,25 @@
 			bottom: -5px;
 			width: 58px;
 			height: 22px;
-			animation: voyage-boat linear both;
+			animation-name: voyage-boat;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 		}
 
 		/* Hero: the photo closes in and trails behind the headline */
 		.hero-image-wrapper .hero-img {
 			transform-origin: 55% 60%;
-			animation: hero-zoom linear both;
+			animation-name: hero-zoom;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 			animation-range: 0 100vh;
 		}
 		.hero-image-container {
-			animation: hero-parallax linear both;
+			animation-name: hero-parallax;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 			animation-range: 0 100vh;
 		}
@@ -58,7 +66,9 @@
 		.step,
 		.impact-card,
 		.footer-cols > * {
-			animation: rise linear both;
+			animation-name: rise;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 130%;
 		}
@@ -69,7 +79,9 @@
 
 		/* History: the archive photo opens like a shutter, the timeline drifts in from the right */
 		.image-card .archive-img {
-			animation: shutter linear both;
+			animation-name: shutter;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: view();
 			animation-range: entry 10% cover 45%;
 		}
@@ -78,7 +90,9 @@
 		}
 		/* Children move, not the nodes, so scroll snapping keeps its place */
 		.timeline-node > * {
-			animation: drift-in linear both;
+			animation-name: drift-in;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: --timeline;
 			animation-range: entry 0% cover 38%;
 		}
@@ -89,7 +103,9 @@
 		/* Making: each drawing is sketched line by line */
 		.step-art :is(path, circle) {
 			stroke-dasharray: 320;
-			animation: sketch linear both;
+			animation-name: sketch;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: --step;
 			animation-range: entry 70% cover 55%;
 		}
@@ -102,27 +118,35 @@
 			view-timeline: --stage block;
 		}
 		.fleet {
-			animation: race-in linear both;
+			animation-name: race-in;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: --stage;
 			animation-range: entry 0% entry 85%;
 		}
 
 		/* Impact: the main card grows to full size */
 		.impact-main {
-			animation: grow linear both;
+			animation-name: grow;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: view();
 			animation-range: entry 0% cover 40%;
 		}
 
 		/* Songket bands slide sideways, like cloth being drawn */
 		.songket-edge::before {
-			animation: songket linear both;
+			animation-name: songket;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 		}
 
 		.footer-logo {
 			transform-origin: left bottom;
-			animation: grow linear both;
+			animation-name: grow;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 140%;
 		}
