@@ -53,6 +53,7 @@ const wave = (y: number, a: number) => `M -200,${y} q 100,${-a} 200,0 ${'t 200,0
 
 						<path class="wave wave-back" d={wave(258, 12)} fill="#9DB5B0" />
 
+						<g class="fleet">
 						<g class="hull part" data-part="jalur">
 								<!-- Long, low hull with a pointed prow, as on a real jalur -->
 								<path d="M 40,196 C 90,202 140,208 200,214 C 400,226 600,228 800,228 C 1000,228 1200,222 1440,208 C 1470,207 1500,202 1540,186 L 1562,186 C 1530,212 1470,232 1360,240 C 1200,250 1000,252 800,252 C 600,252 400,250 240,240 C 130,232 70,212 40,196 Z" fill="url(#boat-wood)" />
@@ -149,13 +150,17 @@ const wave = (y: number, a: number) => `M -200,${y} q 100,${-a} 200,0 ${'t 200,0
 							</g>
 						</g>
 
+						</g>
+
 						<path class="wave wave-mid" d={wave(292, 10)} fill="#2F6660" opacity="0.55" />
 						<path class="wave wave-front" d={wave(334, 9)} fill="#0C3E3B" />
 					</svg>
 
-					{roles.map((r) => (
-						<button type="button" class="pin" style={pinStyle(r)} data-role={r.id} aria-label={`${r.num} ${r.name[0]} / ${r.name[1]}`}>{r.num}</button>
-					))}
+					<div class="pins fleet">
+						{roles.map((r) => (
+							<button type="button" class="pin" style={pinStyle(r)} data-role={r.id} aria-label={`${r.num} ${r.name[0]} / ${r.name[1]}`}>{r.num}</button>
+						))}
+					</div>
 				</div>
 			</div>
 
@@ -171,11 +176,6 @@ const wave = (y: number, a: number) => `M -200,${y} q 100,${-a} 200,0 ${'t 200,0
 				<div class="role-card" id="roleCard" aria-live="polite"></div>
 			</div>
 		</div>
-
-		<figure>
-			<img src="/images/jalur-udara-2025.webp" width="1920" height="420" loading="lazy" alt="Satu jalur penuh pendayung berbaju merah dilihat tepat dari atas, di air Batang Kuantan yang kecokelatan" class="w-full rounded-2xl object-cover min-h-[150px]" />
-			<figcaption class="text-sm text-[#5C6B69] mt-3"><T id="Satu jalur dari udara, Tepian Narosa, Agustus 2025." en="A single jalur from above, Tepian Narosa, August 2025." /></figcaption>
-		</figure>
 	</div>
 </section>
 
@@ -199,6 +199,12 @@ const wave = (y: number, a: number) => `M -200,${y} q 100,${-a} 200,0 ${'t 200,0
 	}
 	.boat-canvas {
 		position: relative;
+		overflow: hidden;
+	}
+	.pins {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
 	}
 	.boat-canvas svg {
 		display: block;
@@ -250,6 +256,7 @@ const wave = (y: number, a: number) => `M -200,${y} q 100,${-a} 200,0 ${'t 200,0
 
 	.pin {
 		position: absolute;
+		pointer-events: auto;
 		width: 34px;
 		height: 34px;
 		translate: -50% -50%;
@@ -321,7 +328,7 @@ const wave = (y: number, a: number) => `M -200,${y} q 100,${-a} 200,0 ${'t 200,0
 		display: grid;
 		grid-template-columns: 5fr 6fr;
 		gap: 1.5rem 4rem;
-		min-height: 235px;
+		min-height: 190px;
 		margin-top: 2rem;
 	}
 	.role-card :global(.role-type) {
